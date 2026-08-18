@@ -4,7 +4,20 @@
     "name": "Sora",
     "nameJa": "一ノ瀬 空",
     "expressionBase": "/assets/galgame/character/sprites/",
-    "assetVersion": "20260819-eye-overlay-type-16"
+    "assetVersion": "20260819-expression-editor-17",
+    "expressions": [
+      { "id": "neutral", "label": "Neutral", "labelJa": "通常" },
+      { "id": "thoughtful", "label": "Thoughtful", "labelJa": "考える" },
+      { "id": "smile", "label": "Smile", "labelJa": "微笑み" },
+      { "id": "soft", "label": "Soft", "labelJa": "やさしい" },
+      { "id": "surprised", "label": "Surprised", "labelJa": "びっくり" },
+      { "id": "happy", "label": "Happy", "labelJa": "うれしい" },
+      { "id": "curious", "label": "Curious", "labelJa": "興味津々" },
+      { "id": "bashful", "label": "Bashful", "labelJa": "照れ" },
+      { "id": "worried", "label": "Worried", "labelJa": "心配" },
+      { "id": "focused", "label": "Focused", "labelJa": "真剣" },
+      { "id": "delighted", "label": "Delighted", "labelJa": "大喜び" }
+    ]
   },
   "assistantGreeting": {
     "ja": "やっほー、一ノ瀬空だよ。何から見る？ 気になるのを選んで。難しい話が出てきたら、私がちゃんと噛み砕いてあげるから。",

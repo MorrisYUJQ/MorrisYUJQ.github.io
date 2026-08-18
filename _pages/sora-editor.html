@@ -1,0 +1,131 @@
+---
+layout: null
+permalink: /sora-editor/
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Sora 演出编辑器 · Morris Yu</title>
+    <link rel="stylesheet" href="{{ '/assets/css/sora-editor.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}">
+  </head>
+  <body>
+    <header class="editor-header">
+      <div>
+        <span class="editor-kicker">SORA DIRECTION DESK</span>
+        <h1>Sora 演出编辑器</h1>
+      </div>
+      <div class="editor-actions">
+        <span class="editor-status" data-status>已载入主页数据</span>
+        <button type="button" data-undo aria-keyshortcuts="Control+Z Meta+Z" disabled>撤销</button>
+        <button type="button" data-redo aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" disabled>重做</button>
+        <label class="button" for="editor-import">导入 JSON</label>
+        <input id="editor-import" data-import type="file" accept="application/json,.json" hidden>
+        <button type="button" data-download>下载 JSON</button>
+        <button class="button-primary" type="button" data-save>保存到文件</button>
+      </div>
+    </header>
+
+    <main class="editor-shell">
+      <aside class="line-library">
+        <div class="panel-heading">
+          <div><span>01</span><strong>台词库</strong></div>
+          <button type="button" data-reset title="恢复网页当前版本">恢复原稿</button>
+        </div>
+        <label class="search-field">
+          <span>搜索</span>
+          <input type="search" data-search placeholder="日文、英文或问题…">
+        </label>
+        <div class="line-list" data-line-list></div>
+      </aside>
+
+      <section class="editor-workspace">
+        <article class="preview-card">
+          <div class="preview-toolbar">
+            <div><span data-line-topic>Welcome</span><strong data-line-title>Story opening</strong></div>
+            <label>背景
+              <select data-background>
+                <option value="night-plaza.png">Night plaza</option>
+                <option value="night-street.png">Night street</option>
+                <option value="day-apartment.png">Day apartment</option>
+                <option value="sora-room.png">Sora room</option>
+              </select>
+            </label>
+          </div>
+          <div class="preview-stage" data-stage>
+            <img class="preview-sora" data-preview-sora src="/assets/galgame/character/sprites/neutral.png" alt="Sora expression preview">
+            <div class="preview-dialogue">
+              <span>SORA · 一ノ瀬 空</span>
+              <p lang="ja" data-preview-ja></p>
+              <p data-preview-en></p>
+            </div>
+          </div>
+          <audio data-audio controls preload="metadata"></audio>
+        </article>
+
+        <article class="timeline-card">
+          <div class="timeline-heading">
+            <div>
+              <span>02</span>
+              <strong>表情时间轴</strong>
+              <small>拖动标记，或播放语音后在当前时间添加 cue</small>
+            </div>
+            <div class="timeline-actions">
+              <output data-current-time>00:00.00</output>
+              <button class="button-primary" type="button" data-add-cue>＋ 当前时间添加</button>
+            </div>
+          </div>
+          <div class="timeline-ruler" data-timeline>
+            <div class="timeline-fill" data-timeline-fill></div>
+            <div class="timeline-markers" data-markers></div>
+          </div>
+          <input class="playhead-range" data-playhead type="range" min="0" max="10" step="0.01" value="0" aria-label="播放时间">
+          <div class="timeline-scale"><span>0s</span><span data-duration>10.00s</span></div>
+        </article>
+      </section>
+
+      <aside class="cue-inspector">
+        <div class="panel-heading">
+          <div><span>03</span><strong>Cue 设置</strong></div>
+          <button class="danger-button" type="button" data-delete-cue>删除 cue</button>
+        </div>
+
+        <section class="cue-fields">
+          <label>切换时间（秒）
+            <input type="number" data-cue-time min="0" step="0.05">
+          </label>
+          <label>动作
+            <select data-motion>
+              <option value="still">Still · 静止</option>
+              <option value="nod">Nod · 点头</option>
+              <option value="tilt">Tilt · 歪头</option>
+              <option value="bounce">Bounce · 开心弹动</option>
+              <option value="shake">Shake · 摇头</option>
+              <option value="enter">Enter · 入场</option>
+            </select>
+          </label>
+        </section>
+
+        <div class="expression-heading">
+          <strong>表情</strong>
+          <small>点击缩略图应用到当前 cue</small>
+        </div>
+        <div class="expression-grid" data-expression-grid></div>
+
+        <section class="cue-notes">
+          <strong>演出建议</strong>
+          <ul>
+            <li>短句通常只保留 1 个 cue。</li>
+            <li>长句只在语义或情绪发生转折时切换。</li>
+            <li>眨眼独立运行，不需要放进时间轴。</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script id="sora-editor-data" type="application/json">{{ site.data.galgame | jsonify }}</script>
+    <script src="{{ '/assets/js/sora-editor.js' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}" defer></script>
+  </body>
+</html>

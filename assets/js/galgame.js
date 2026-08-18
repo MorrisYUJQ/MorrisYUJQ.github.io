@@ -104,8 +104,13 @@
   }
 
   function preloadExpressions() {
+    var expressions = (data.character.expressions || [
+      "neutral", "thoughtful", "smile", "soft", "surprised", "happy"
+    ]).map(function (expression) {
+      return typeof expression === "string" ? expression : expression.id;
+    });
     return Promise.all(
-      ["neutral", "thoughtful", "smile", "soft", "surprised", "happy"].map(preloadExpression)
+      expressions.map(preloadExpression)
     ).then(function () {
       state.blinkReady = true;
     });

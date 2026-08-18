@@ -267,24 +267,20 @@ if (-not $ComposeOnly) {
 }
 
 $expressionMap = @{
-    neutral = "a02"
-    thoughtful = "a04"
-    smile = "a05"
-    soft = "a06"
-    surprised = "a11"
-    happy = "a15"
-}
-$blushMap = @{
-    neutral = "00"
-    thoughtful = "00"
-    smile = "01"
-    soft = "00"
-    surprised = "00"
-    happy = "01"
+    neutral = @{ EyeLayer = "d"; Eyes = "a02"; Mouth = "a02"; Brows = "a02"; Blush = "00" }
+    thoughtful = @{ EyeLayer = "d"; Eyes = "a04"; Mouth = "a04"; Brows = "a04"; Blush = "00" }
+    smile = @{ EyeLayer = "d"; Eyes = "a05"; Mouth = "a05"; Brows = "a05"; Blush = "01" }
+    soft = @{ EyeLayer = "d"; Eyes = "a06"; Mouth = "a06"; Brows = "a06"; Blush = "00" }
+    surprised = @{ EyeLayer = "d"; Eyes = "a11"; Mouth = "a11"; Brows = "a11"; Blush = "00" }
+    happy = @{ EyeLayer = "d"; Eyes = "a15"; Mouth = "a15"; Brows = "a15"; Blush = "01" }
+    curious = @{ EyeLayer = "e"; Eyes = "a09"; Mouth = "a05"; Brows = "a09"; Blush = "00" }
+    bashful = @{ EyeLayer = "d"; Eyes = "a06"; Mouth = "a06"; Brows = "a09"; Blush = "01" }
+    worried = @{ EyeLayer = "e"; Eyes = "a10"; Mouth = "a06"; Brows = "a10"; Blush = "00" }
+    focused = @{ EyeLayer = "e"; Eyes = "a12"; Mouth = "a04"; Brows = "a12"; Blush = "00" }
+    delighted = @{ EyeLayer = "d"; Eyes = "a15"; Mouth = "a05"; Brows = "a15"; Blush = "01" }
 }
 foreach ($name in $expressionMap.Keys) {
-    $code = $expressionMap[$name]
-    $blush = $blushMap[$name]
+    $parts = $expressionMap[$name]
     $blinkFrames = @(
         @{ Suffix = ""; Frame = 0 },
         @{ Suffix = "-blink-half"; Frame = 1 },
@@ -293,11 +289,11 @@ foreach ($name in $expressionMap.Keys) {
     foreach ($blink in $blinkFrames) {
         Export-CompositeSprite `
             -BodyPath (Join-Path $spriteDir "so01pa_l.png") `
-            -BlushPath (Join-Path $faceDir "so01_l_r_$blush.png") `
-            -EyesPath (Join-Path $faceDir "so01_l_d_$code.png") `
-            -MouthPath (Join-Path $faceDir "so01_l_m_$code.png") `
+            -BlushPath (Join-Path $faceDir "so01_l_r_$($parts.Blush).png") `
+            -EyesPath (Join-Path $faceDir "so01_l_$($parts.EyeLayer)_$($parts.Eyes).png") `
+            -MouthPath (Join-Path $faceDir "so01_l_m_$($parts.Mouth).png") `
             -HairPath (Join-Path $faceDir "so01_l_h.png") `
-            -BrowsPath (Join-Path $faceDir "so01_l_s_$code.png") `
+            -BrowsPath (Join-Path $faceDir "so01_l_s_$($parts.Brows).png") `
             -BlinkFrame $blink.Frame `
             -OutputPath (Join-Path $publicSprites "$name$($blink.Suffix).png")
     }

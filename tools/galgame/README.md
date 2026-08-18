@@ -32,7 +32,17 @@ the public composites with:
 .\tools\galgame\extract-assets.ps1 -ComposeOnly
 ```
 
-## 2. Inspect original scene timing
+## 2. Direct expressions visually
+
+Build the local site and open `/sora-editor/` to edit the expression and
+motion cues for every spoken line on a visual timeline. The editor supports
+dragging cue markers, live sprite preview, audio playback, undo/redo, local
+drafts, JSON import, and homepage-compatible JSON export.
+
+See `docs/sora-expression-editor.md` for the editing workflow and direction
+rules.
+
+## 3. Inspect original scene timing
 
 `analyze-bgi.ps1` reads BGI V1 scenario bytecode without changing the game
 files. Its JSON-lines output can be correlated with the disassembled
@@ -48,7 +58,7 @@ The web motions intentionally use discrete translations from these calls.
 They do not add continuous breathing, rotation, or squash-and-stretch that
 the original presentation does not perform.
 
-## 3. Create a private Fish Audio model
+## 4. Create a private Fish Audio model
 
 Copy approved training clips into the ignored `tools/galgame/private`
 directory and configure the API key in the current shell:

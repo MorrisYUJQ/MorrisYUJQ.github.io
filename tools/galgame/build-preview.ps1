@@ -9,6 +9,8 @@ $layoutPath = Join-Path $ProjectRoot "_layouts\galgame.html"
 $pagePath = Join-Path $ProjectRoot "_pages\about.md"
 $dataPath = Join-Path $ProjectRoot "_data\galgame.json"
 $outputPath = Join-Path $OutputRoot "index.html"
+$editorSourcePath = Join-Path $ProjectRoot "_pages\sora-editor.html"
+$editorOutputPath = Join-Path $OutputRoot "sora-editor\index.html"
 
 $layout = Get-Content -LiteralPath $layoutPath -Raw -Encoding UTF8
 $page = Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8
@@ -68,6 +70,8 @@ New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\audio") | Out-Null
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\css\galgame-v2.css") -Destination (Join-Path $OutputRoot "assets\css\galgame-v2.css") -Force
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\js\galgame.js") -Destination (Join-Path $OutputRoot "assets\js\galgame.js") -Force
+Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\css\sora-editor.css") -Destination (Join-Path $OutputRoot "assets\css\sora-editor.css") -Force
+Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\js\sora-editor.js") -Destination (Join-Path $OutputRoot "assets\js\sora-editor.js") -Force
 Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\backgrounds\*") -Destination (Join-Path $OutputRoot "assets\galgame\backgrounds") -Force
 Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\character\sprites\*") -Destination (Join-Path $OutputRoot "assets\galgame\character\sprites") -Force
 if (Test-Path -LiteralPath (Join-Path $ProjectRoot "assets\galgame\audio")) {
@@ -75,4 +79,17 @@ if (Test-Path -LiteralPath (Join-Path $ProjectRoot "assets\galgame\audio")) {
 }
 [System.IO.File]::WriteAllText($outputPath, $layout, [System.Text.UTF8Encoding]::new($false))
 
+$editor = Get-Content -LiteralPath $editorSourcePath -Raw -Encoding UTF8
+$editor = [regex]::Replace($editor, '(?s)\A---\s*.*?\s*---\s*', '')
+$editor = [regex]::Replace($editor, "\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", '$1')
+$editor = [regex]::Replace($editor, '\?v=\{\{\s*site\.data\.galgame\.character\.assetVersion\s*\|\s*url_encode\s*\}\}', "?v=$($data.character.assetVersion)")
+$editor = [regex]::Replace(
+    $editor,
+    '\{\{\s*site\.data\.galgame\s*\|\s*jsonify\s*\}\}',
+    [System.Text.RegularExpressions.MatchEvaluator]{ param($match) ($data | ConvertTo-Json -Depth 20 -Compress) }
+)
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $editorOutputPath) | Out-Null
+[System.IO.File]::WriteAllText($editorOutputPath, $editor, [System.Text.UTF8Encoding]::new($false))
+
 Write-Host "Preview built at $outputPath"
+Write-Host "Editor built at $editorOutputPath"
