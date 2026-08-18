@@ -6,9 +6,11 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Morris YU JIAQIAN"
-description              : "Morris Yu's Personal Homepage "
+title                    : "Morris Yu Jiaqian"
+description              : "PhD researcher at PolyU working on AI for social good across graph learning, accessibility, hospitality, and human-centred computing."
 repository               : "MorrisYUJQ/MorrisYUJQ.github.io"
+url                      : "https://morrisyujq.github.io"
+baseurl                  : ""
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -22,13 +24,13 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 # Site Author
 author:
   name             : "Morris YU JIAQIAN"
-  avatar           : "images/Photo.jpg"
-  bio              : "Mphil Student in Computing, PolyU Hong Kong"
+  avatar           :
+  bio              : "PhD Student in Computing, PolyU Hong Kong"
   location         : "Ningbo, China"
   employer         :
   pubmed           : 
   googlescholar    : 
-  email            : "genshin-impact.yu@connect.polyu.hk"
+  email            : "24052745r@connect.polyu.hk"
   researchgate     :  
   uri              :
   bitbucket        :
@@ -90,6 +92,7 @@ exclude:
   - node_modules
   - package.json
   - tmp
+  - tools
   - vendor
 keep_files:
   - .git

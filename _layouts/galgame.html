@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/galgame-v2.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}">
+  </head>
+  <body class="galgame-page">
+    <a class="galgame-skip-link" href="#profile-content">Skip to profile</a>
+
+    <div class="portfolio-shell" data-galgame-root>
+      <header class="portfolio-header">
+        <a class="portfolio-brand" href="#top" aria-label="Morris Yu homepage">
+          <span class="portfolio-brand-mark">MY</span>
+          <span>
+            <strong>Morris Yu</strong>
+            <small>AI × Social Good</small>
+          </span>
+        </a>
+
+        <nav class="portfolio-nav" aria-label="Primary navigation" data-page-nav>
+          <a href="#about">About</a>
+          <a href="#publications">Publications</a>
+          <a href="#research">Research</a>
+          <a href="#education">Path</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <button class="portfolio-story-link" type="button" data-story-open>
+          <span class="portfolio-story-dot" aria-hidden="true"></span>
+          Sora Story
+        </button>
+        <button class="portfolio-menu-button" type="button" data-menu-toggle aria-expanded="false">Menu</button>
+      </header>
+
+      <main id="top">
+        <section class="portfolio-hero" aria-labelledby="hero-title">
+          <div class="portfolio-hero-copy">
+            <p class="portfolio-kicker">PhD Researcher · Hong Kong</p>
+            <h1 id="hero-title">Human insight.<br><span>Intelligent systems.</span></h1>
+            <p class="portfolio-lede">
+              I am Morris Yu, a PhD researcher at PolyU working across graph learning,
+              accessible AI, hospitality, and human–AI interaction for social good.
+            </p>
+            <div class="portfolio-hero-actions">
+              <a class="portfolio-button portfolio-button-primary" href="#publications">Read my work</a>
+              <button class="portfolio-button portfolio-button-secondary" type="button" data-assistant-open>Ask Sora</button>
+            </div>
+            <dl class="portfolio-facts" aria-label="Profile highlights">
+              <div><dt>Focus</dt><dd>Social Good</dd></div>
+              <div><dt>Degree</dt><dd>PhD</dd></div>
+              <div><dt>Perspective</dt><dd>Cross-domain</dd></div>
+            </dl>
+          </div>
+
+          <aside class="portfolio-sora-hero" aria-label="Sora, the interactive guide">
+            <img data-hero-sprite
+                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                 alt="Sora, the interactive profile guide"
+                 width="1680"
+                 height="1020">
+            <button class="portfolio-sora-invite" type="button" data-assistant-open>
+              <span>一ノ瀬 空 · Sora</span>
+              <strong>Ask me anything</strong>
+              <i aria-hidden="true">→</i>
+            </button>
+          </aside>
+        </section>
+
+        <article id="profile-content" class="portfolio-profile">
+          {{ content }}
+        </article>
+      </main>
+
+      <footer class="portfolio-footer">
+        <span>© {{ site.time | date: '%Y' }} Morris Yu</span>
+        <span>Research, hospitality, and a little game spirit.</span>
+      </footer>
+
+      <aside class="sora-assistant" data-assistant aria-hidden="true" aria-label="Ask Sora">
+        <div class="sora-assistant-header">
+          <div>
+            <span class="sora-assistant-status"><i aria-hidden="true"></i> Online</span>
+            <strong>Sora Assistant</strong>
+            <small>一ノ瀬 空</small>
+          </div>
+          <button type="button" data-assistant-close aria-label="Close Sora assistant">×</button>
+        </div>
+        <div class="sora-assistant-answer" aria-live="polite">
+          <p lang="ja" data-assistant-japanese></p>
+          <p data-assistant-subtitle></p>
+        </div>
+        <div class="sora-assistant-questions" data-assistant-questions></div>
+        <button class="sora-assistant-story" type="button" data-story-open>Let Sora introduce the full profile <span aria-hidden="true">→</span></button>
+      </aside>
+
+      <button class="sora-dock" type="button" data-assistant-toggle aria-expanded="false" aria-label="Open Sora assistant">
+        <span class="sora-dock-bubble">Need a guide?</span>
+        <img data-assistant-sprite
+             src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+             alt=""
+             width="1680"
+             height="1020">
+        <span class="sora-dock-label">Ask Sora</span>
+      </button>
+
+      <section class="sora-story" data-story aria-hidden="true" aria-label="Sora Story mode">
+        <div class="sora-story-background" aria-hidden="true"></div>
+        <div class="sora-story-vignette" aria-hidden="true"></div>
+
+        <header class="sora-story-header">
+          <div class="sora-story-brand">
+            <span>SORA STORY</span>
+            <small>An interactive introduction to Morris Yu</small>
+          </div>
+          <nav class="sora-story-topics" aria-label="Story chapters">
+            {% for topic in site.data.galgame.topics %}
+            <button type="button" data-story-topic="{{ topic.id }}">{{ topic.number }} · {{ topic.label }}</button>
+            {% endfor %}
+          </nav>
+          <button class="sora-story-close" type="button" data-story-close aria-label="Exit Sora Story">Exit <span aria-hidden="true">×</span></button>
+        </header>
+
+        <div class="sora-story-chapter">
+          <span data-story-chapter-number>01</span>
+          <div><small>Current chapter</small><strong data-story-chapter-title>Welcome</strong></div>
+        </div>
+
+        <div class="sora-story-character" data-story-character data-motion="enter" aria-hidden="true">
+          <div class="sora-story-character-frame">
+            <img class="sora-story-sprite is-active" data-story-sprite="a"
+                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                 alt="" width="1680" height="1020">
+            <img class="sora-story-sprite" data-story-sprite="b"
+                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                 alt="" width="1680" height="1020">
+          </div>
+        </div>
+
+        <div class="sora-story-questions" data-story-questions aria-label="Questions for Sora"></div>
+
+        <section class="sora-story-dialogue" aria-live="polite" aria-atomic="true">
+          <div class="sora-story-speaker"><span>SORA</span><small>一ノ瀬 空</small></div>
+          <div class="sora-story-line">
+            <p lang="ja" data-story-japanese></p>
+            <p data-story-subtitle>Choose a question for Sora.</p>
+          </div>
+          <div class="sora-story-progress" aria-hidden="true"><span data-story-progress></span></div>
+          <button class="sora-story-advance" type="button" data-story-advance aria-label="Continue dialogue"><span aria-hidden="true">→</span></button>
+        </section>
+
+        <div class="sora-story-controls" aria-label="Story controls">
+          <button type="button" data-story-back>Back</button>
+          <button type="button" data-story-auto aria-pressed="false">Auto</button>
+          <button type="button" data-story-skip>Skip</button>
+          <button type="button" data-story-mute aria-pressed="true">Voice pending</button>
+        </div>
+      </section>
+
+      <audio data-voice preload="metadata"></audio>
+    </div>
+
+    <noscript><p class="galgame-noscript">JavaScript is disabled. The complete profile remains available above.</p></noscript>
+    <script id="galgame-data" type="application/json">{{ site.data.galgame | jsonify }}</script>
+    <script src="{{ '/assets/js/galgame.js' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}" defer></script>
+  </body>
+</html>

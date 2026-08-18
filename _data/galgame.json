@@ -1,0 +1,251 @@
+{
+  "audioReady": true,
+  "character": {
+    "name": "Sora",
+    "nameJa": "一ノ瀬 空",
+    "expressionBase": "/assets/galgame/character/sprites/",
+    "assetVersion": "20260819-eye-overlay-type-16"
+  },
+  "assistantGreeting": {
+    "ja": "やっほー、一ノ瀬空だよ。何から見る？ 気になるのを選んで。難しい話が出てきたら、私がちゃんと噛み砕いてあげるから。",
+    "en": "Hey, Sora here. Where should we start? Pick whatever catches your eye. If things get technical, I’ll break them down for you.",
+    "audio": "assistant-greeting.mp3",
+    "cues": [
+      { "at": 0, "expression": "smile", "motion": "nod" },
+      { "at": 3.8, "expression": "thoughtful", "motion": "tilt" }
+    ]
+  },
+  "intro": {
+    "ja": "こんばんはー！ 一ノ瀬空です。今日はあいつのことを、私が案内してあげる。研究って聞くだけで身構えなくていいよ。ゲームのチュートリアルみたいに、ひとつずつ見れば平気だから。",
+    "en": "Good evening! I’m Sora. Today I’ll show you around that guy’s profile. Don’t tense up just because it says ‘research.’ Think of it as a game tutorial: one step at a time.",
+    "audio": "intro.mp3",
+    "cues": [
+      { "at": 0, "expression": "neutral", "motion": "enter" },
+      { "at": 5.2, "expression": "smile", "motion": "nod" }
+    ]
+  },
+  "topics": [
+    {
+      "id": "welcome",
+      "number": "01",
+      "label": "Welcome",
+      "questions": [
+        {
+          "prompt": "Who is Morris?",
+          "answer": {
+            "ja": "モリス？ あいつなら、香港理工大学でコンピューティングの博士課程に進んだ研究者だよ。人と技術の間にある、ちょっとややこしい問題を研究してるの。まあ、説明係は私なんだけどね。",
+            "en": "Morris? That guy is now a PhD researcher in Computing at PolyU, working on the complicated problems between people and technology. I’m the one making all of that understandable, of course.",
+            "audio": "welcome-who.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "tilt" },
+              { "at": 6.2, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "How should I explore?",
+          "answer": {
+            "ja": "上の項目から順番に見てもいいし、気になる質問だけ選んでもいいよ。どこから始めてもセーブデータは消えないから、安心して好きなところを押してみて。",
+            "en": "Follow the sections in order or jump straight to any question you like. Start anywhere—your save data is perfectly safe.",
+            "audio": "welcome-how.mp3",
+            "cues": [
+              { "at": 0, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "number": "02",
+      "label": "About",
+      "questions": [
+        {
+          "prompt": "What makes his background unusual?",
+          "answer": {
+            "ja": "スイスでホテルを勉強して、投資やホテルの現場も経験して、それからエーアイ研究。普通なら別々に見えるでしょ？ あいつは全部を一本のルートにつないじゃった。そういうところ、ちょっと面白いよね。",
+            "en": "He studied hospitality in Switzerland, worked in investment and hotel operations, and then moved into AI research. Those paths may look unrelated, but that guy connected them into one route. It is rather interesting, isn’t it?",
+            "audio": "about-background.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "tilt" },
+              { "at": 6.5, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "What motivates him?",
+          "answer": {
+            "ja": "精度が上がった、はい終わり。あいつがやりたいのは、そういう研究じゃないみたい。読むこと、選ぶこと、誰かとつながることを、エーアイで少しでも楽にする。大きく言えば、エーアイ・フォー・ソーシャルグッドってやつね。",
+            "en": "A higher score and then we are done—that is not the kind of research he wants. He wants AI to make reading, choosing, and connecting with others a little easier. The broad direction is AI for Social Good.",
+            "audio": "about-motivation.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "still" },
+              { "at": 6.5, "expression": "soft", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "number": "03",
+      "label": "Research",
+      "questions": [
+        {
+          "prompt": "What does he research?",
+          "answer": {
+            "ja": "大きな方向は、エーアイ・フォー・ソーシャルグッド。グラフ学習と推薦だけじゃなくて、アクセシビリティ、ホテル・観光、それに人とエーアイの関係まで。研究テーマ、また増えてない？ まあ、あいつらしいけど。",
+            "en": "The umbrella is AI for Social Good. His work spans graph learning and recommendation, accessibility, hospitality and tourism, and even relationships between people and AI. The topic list keeps growing—very like that guy.",
+            "audio": "research-focus.mp3",
+            "cues": [
+              { "at": 0, "expression": "neutral", "motion": "still" },
+              { "at": 6.5, "expression": "thoughtful", "motion": "tilt" }
+            ]
+          }
+        },
+        {
+          "prompt": "What is MEICN-GAT?",
+          "answer": {
+            "ja": "メイクン・ガット。名前だけ聞くと必殺技みたいでしょ？ でも、複数レベルの興味と専門家カプセル、グラフ注意機構を組み合わせた、ちゃんとした推薦モデルだよ。しかも、インフォメーション・サイエンシズに掲載済み。やったね。",
+            "en": "MEICN-GAT. It sounds like a special move, doesn’t it? It is actually a recommendation model combining multi-level interests, expert capsules, and graph attention—and it is now published in Information Sciences.",
+            "audio": "research-meicn.mp3",
+            "cues": [
+              { "at": 0, "expression": "surprised", "motion": "tilt" },
+              { "at": 7.5, "expression": "happy", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "What has he published?",
+          "answer": {
+            "ja": "最初のジャーナル論文はメイクン・ガットで、インフォメーション・サイエンシズに掲載されたよ。ディーエフティー・ジェンはアーカイヴで公開中、今はカイへの投稿準備中。それから、メイクン・ガットとディーエフティー・ジェンをホテル・観光に応用する研究が一本ずつ。もう一本は、キューキューに実際に置いたバーチャルコンパニオンを、テクノロジープローブとして使う研究。これもカイへの投稿を準備してる。タイトルはまだ秘密。あいつが発表するまでは、ね。",
+            "en": "His first journal paper, MEICN-GAT, is published in Information Sciences. DFT-GEN is public on arXiv and is being prepared for CHI. Two private studies bring MEICN-GAT and DFT-GEN into vertical hospitality and tourism applications. Another CHI submission in preparation studies a virtual companion technology probe deployed on QQ. Their titles stay private until he is ready to announce them.",
+            "audio": "research-publications.mp3",
+            "cues": [
+              { "at": 0, "expression": "neutral", "motion": "still" },
+              { "at": 9.5, "expression": "thoughtful", "motion": "tilt" },
+              { "at": 19.0, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "What is the QQ companion probe?",
+          "answer": {
+            "ja": "アニメや二次元が好きな人にとって、バーチャルな誰かと一緒にいるって、どんな形なら自然なんだろう。あいつはそれを調べるために、実際にキューキューで動くコンパニオンをテクノロジープローブとして置いたの。完成した正解を見せる研究じゃなくて、日常の会話の中から、あり得る形を探していく研究ね。",
+            "en": "What forms of virtual companionship might feel natural to anime and otaku users? To explore that question, he deployed a working companion on QQ as a technology probe. It does not claim to be the finished answer; it uses everyday interaction to discover what possible forms could look like.",
+            "audio": "research-companion.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "still" },
+              { "at": 8.5, "expression": "soft", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "Why AI for Social Good?",
+          "answer": {
+            "ja": "技術がすごいだけじゃ、実際に困ってる人の役に立つとは限らないでしょ？ あいつが見たいのは、数字の先で、誰の体験がどう変わったか。だからアクセシビリティも、ホテルも、バーチャルコンパニオンも、根っこのところは同じなんだって。",
+            "en": "Impressive technology does not automatically help people who actually need support. What he cares about is whose experience changes beyond the metric. That is why accessibility, hospitality, and virtual companion AI share the same root.",
+            "audio": "research-social-good.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "still" },
+              { "at": 6.5, "expression": "soft", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "number": "04",
+      "label": "Education",
+      "questions": [
+        {
+          "prompt": "What is he studying now?",
+          "answer": {
+            "ja": "香港理工大学でエムフィルを修了して、二〇二六年から同じ大学のコンピューティング博士課程に正式進学。指導教員はチャン・チェン教授だよ。つまり、エンディングじゃなくて次の章が始まったところね。研究テーマも増えたし、あいつ、ちゃんと最後まで攻略できるのかな。",
+            "en": "After completing his MPhil at PolyU, he formally began a PhD in Computing there in 2026 under the supervision of Prof. Chen Zhang. So this was not the ending—it was the start of the next chapter. With more research themes unlocked, let us see whether that guy can clear them all.",
+            "audio": "education-polyu.mp3",
+            "cues": [
+              { "at": 0, "expression": "neutral", "motion": "still" },
+              { "at": 7.5, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "Where did hospitality enter the story?",
+          "answer": {
+            "ja": "レ・ロッシュでホスピタリティ経営を学んで、成績は三・七九。お客さんが何を感じて、どこで困って、何をいい体験だと思うのか。そういう見方は、この頃にしっかりレベル上げしたみたい。",
+            "en": "At Les Roches he studied hospitality management and graduated with a 3.79 GPA. That is where he learned to notice what guests feel, where they struggle, and what makes an experience genuinely good.",
+            "audio": "education-lesroches.mp3",
+            "cues": [
+              { "at": 0, "expression": "thoughtful", "motion": "still" },
+              { "at": 5.8, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "number": "05",
+      "label": "Experience",
+      "questions": [
+        {
+          "prompt": "What industries has he worked in?",
+          "answer": {
+            "ja": "エーアイ研究、投資分析、それからホテル運営。スキルツリーを三本も伸ばしてるの。ばらばらに見えても、現実の人や問題をちゃんと見るってところは、ずっと共通してるみたいだよ。",
+            "en": "His experience spans AI research, investment analysis, and hotel operations—three skill trees connected by the same habit of looking closely at real people and real problems.",
+            "audio": "experience-industries.mp3",
+            "cues": [
+              { "at": 0, "expression": "neutral", "motion": "still" },
+              { "at": 5.5, "expression": "thoughtful", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "Which hospitality brands?",
+          "answer": {
+            "ja": "インターコンチネンタルと、上海グランド・ケンピンスキー。ホテルの現場で、いい体験って何なのかを自分の目で見てきたんだって。机の上だけで考えたわけじゃない、ってところは大事かもね。",
+            "en": "InterContinental and Grand Kempinski Shanghai. He learned what creates a good guest experience from hotel operations, not only from behind a desk.",
+            "audio": "experience-hotels.mp3",
+            "cues": [
+              { "at": 0, "expression": "soft", "motion": "still" },
+              { "at": 5.2, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "number": "06",
+      "label": "Contact",
+      "questions": [
+        {
+          "prompt": "How can I reach Morris?",
+          "answer": {
+            "ja": "研究や共同プロジェクトの話なら、メールがいちばん確実。ギットハブも見られるよ。面白いアイデアがあるなら、あいつがまた新しい研究テーマを増やす前に送ってみたら？",
+            "en": "Email is the most reliable way to discuss research or collaboration, and you can also visit his GitHub. If you have an interesting idea, send it before that guy adds yet another topic to the list.",
+            "audio": "contact-reach.mp3",
+            "cues": [
+              { "at": 0, "expression": "smile", "motion": "still" },
+              { "at": 5.8, "expression": "happy", "motion": "nod" }
+            ]
+          }
+        },
+        {
+          "prompt": "Where is he based?",
+          "answer": {
+            "ja": "今は香港と中国の寧波が拠点。分野をまたぐ話も歓迎だって。場所も専門も違うからこそ、面白いつながりが見つかることもあるでしょ？",
+            "en": "He is based between Hong Kong and Ningbo, China, and welcomes cross-domain conversations. Different places and disciplines can produce the most interesting connections.",
+            "audio": "contact-location.mp3",
+            "cues": [
+              { "at": 0, "expression": "soft", "motion": "still" },
+              { "at": 4.5, "expression": "smile", "motion": "nod" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

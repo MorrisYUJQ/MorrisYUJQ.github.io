@@ -1,0 +1,63 @@
+# Only the selected, licensed derivatives below are published.
+# Original archives and training samples remain outside this repository.
+source:
+  game: "PURE×CONNECT"
+  engine: "BGI / Ethornell"
+  local_archive_root: "C:/Users/14612/Downloads/PURE×CONNECT/Archive"
+  rights_confirmed_by_owner:
+    public_character_assets: true
+    adaptation_and_animation: true
+    voice_cloning_and_generation: true
+
+published:
+  background:
+    source_archive: data02100.arc
+    source_entry: pc_bg_41c
+    output: assets/galgame/backgrounds/night-plaza.png
+  composite_character_sprites:
+    source_archives:
+      body: data02300.arc
+      face: data02310.arc
+    source_layers:
+      body: so01pa_l
+      front_hair: so01_l_h
+      face_tint: "so01_l_r_{intensity}"
+      eyes: "so01_l_d_{expression}"
+      eyebrows: "so01_l_s_{expression}"
+      mouth: "so01_l_m_{expression}"
+    scale: l
+    output_directory: assets/galgame/character/sprites
+    blink_frames:
+      open: 0
+      half: 1
+      closed: 2
+    variants:
+      neutral: { expression: a02, face_tint: "00" }
+      thoughtful: { expression: a04, face_tint: "00" }
+      smile: { expression: a05, face_tint: "01" }
+      soft: { expression: a06, face_tint: "00" }
+      surprised: { expression: a11, face_tint: "00" }
+      happy: { expression: a15, face_tint: "01" }
+
+private_training:
+  source_archive: data04001.arc
+  output_directory: "C:/Users/14612/Downloads/PURE×CONNECT/WebAssets/sora-voice-samples"
+  selected_entries:
+    - so_0001
+    - so_0005
+    - so_0009
+    - so_0014
+    - so_0016
+    - so_0019
+    - so_0024
+    - so_0028
+    - so_0030
+    - so_0032
+    - so_0050
+    - so_0053
+    - so_0056
+    - so_0062
+    - so_0063
+    - so_0065
+    - so_0067
+    - so_0068
