@@ -523,6 +523,9 @@ body.galgame-page { background: #dededb; }
 
 .portfolio-header {
   position: fixed;
+  right: 0;
+  left: 0;
+  width: 100%;
   color: #fff;
   border-color: rgba(255, 255, 255, 0.16);
   background: linear-gradient(180deg, rgba(3, 9, 16, 0.68), transparent);
@@ -659,15 +662,17 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
   .portfolio-menu-button { flex-shrink: 0; }
   .portfolio-brand strong { max-width: 64px; }
   .portfolio-story-link { margin-left: auto; }
-  .portfolio-hero { width: 100%; min-height: 980px; padding: 7.8rem 1rem 3rem; }
+  .portfolio-hero { width: 100%; min-height: max(860px, 100svh); padding: 7rem 1rem 2rem; }
   .portfolio-hero::before { background-position: 42% center; }
   .portfolio-hero-copy { width: 100%; }
-  .portfolio-hero h1 { max-width: 380px; font-size: clamp(3.5rem, 18vw, 5.1rem); line-height: 0.86; }
+  .portfolio-hero h1 { max-width: 360px; font-size: clamp(3.2rem, 15.5vw, 4.5rem); line-height: 0.9; }
   .portfolio-lede { max-width: 360px; }
-  .portfolio-facts { max-width: 370px; }
-  .portfolio-sora-hero { inset: auto 0 0 0; height: 58%; }
-  .portfolio-sora-hero > img { right: -27rem; bottom: 3.5rem; width: 1040px; }
-  .portfolio-sora-invite { right: 1rem; bottom: 1.2rem; min-width: 230px; }
+  .portfolio-facts { max-width: 370px; gap: 0; }
+  .portfolio-facts dt { letter-spacing: 0.1em; }
+  .portfolio-facts dd { font-size: 0.94rem; }
+  .portfolio-sora-hero { inset: auto 0 0 0; height: 52%; }
+  .portfolio-sora-hero > img { right: -23rem; bottom: 2.4rem; width: 900px; }
+  .portfolio-sora-invite { right: 1rem; bottom: 1rem; min-width: 230px; }
   .portfolio-profile { padding-top: 1rem; }
   .profile-section,
   .profile-contact { width: calc(100% - 1rem); }
@@ -676,9 +681,31 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
   .profile-about-copy { padding: 1rem; background: rgba(4, 14, 23, 0.56); backdrop-filter: blur(8px); }
   .profile-research,
   .profile-experience { padding: 3rem 1.15rem; }
-  .sora-dock { right: 0; width: 180px; height: 260px; }
-  .sora-dock img { right: -115px; width: 430px; }
+  .sora-dock { right: 0; width: 150px; height: 220px; }
+  .sora-dock img { right: -98px; width: 360px; }
+  .sora-story {
+    --story-mobile-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    --story-dialogue-mobile-height: clamp(220px, 29svh, 244px);
+  }
   .sora-story-character { top: auto; right: -34rem; bottom: -5rem; width: 1180px; }
+  .sora-story-questions { bottom: calc(var(--story-mobile-bottom) + var(--story-dialogue-mobile-height) + 0.55rem); }
+  .sora-story-dialogue {
+    bottom: var(--story-mobile-bottom);
+    height: var(--story-dialogue-mobile-height);
+    min-height: 0;
+    max-height: var(--story-dialogue-mobile-height);
+    overflow-y: auto;
+    padding: 1.45rem 3.5rem 1.05rem 1rem;
+    scrollbar-color: rgba(139, 230, 244, 0.32) transparent;
+  }
+  .sora-story-controls { top: 9.7rem; right: 0.65rem; bottom: auto; }
+}
+
+@media (max-width: 360px) {
+  .portfolio-header { padding-right: 0.75rem; padding-left: 0.75rem; }
+  .portfolio-brand > span:last-child { display: none; }
+  .portfolio-story-link { padding-right: 0.55rem; padding-left: 0.55rem; font-size: 0.68rem; }
+  .portfolio-menu-button { margin-left: 0.35rem; padding-right: 0.55rem; padding-left: 0.55rem; font-size: 0.68rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
