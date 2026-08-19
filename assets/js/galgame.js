@@ -138,8 +138,15 @@
       if (token !== state.spriteToken || !next.complete || !next.naturalWidth) return;
       next.classList.remove("is-blink-overlay");
       next.classList.add("is-active");
-      if (current) current.classList.remove("is-active");
       state.storySpriteIndex = nextIndex;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (token !== state.spriteToken) return;
+          elements.storySprites.forEach(function (sprite, index) {
+            if (index !== state.storySpriteIndex) sprite.classList.remove("is-active");
+          });
+        });
+      });
     }
 
     function decodeAndCommit() {
