@@ -439,8 +439,6 @@ body.sora-story-open { overflow: hidden; }
 .sora-story-line p { margin: 0; }
 .sora-story-line p:first-child { font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(1.05rem, 1.35vw, 1.3rem); line-height: 1.65; }
 .sora-story-line p:last-child { max-width: 1180px; margin-top: 0.5rem; color: rgba(222, 235, 245, 0.8); font-size: clamp(0.9rem, 1.05vw, 1.05rem); line-height: 1.6; }
-.sora-story-progress { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: rgba(255, 255, 255, 0.07); }
-.sora-story-progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--lilac)); }
 .sora-story-advance { position: absolute; right: 1.15rem; bottom: 1.1rem; width: 3rem; height: 3rem; border: 1px solid rgba(139, 230, 244, 0.32); border-radius: 50%; background: rgba(139, 230, 244, 0.08); color: var(--cyan); cursor: pointer; font-size: 1rem; }
 .sora-story-controls { position: absolute; z-index: 18; right: clamp(1rem, 4vw, 4.5rem); bottom: calc(clamp(1rem, 3.5vh, 2.7rem) + 164px); display: flex; gap: 0.35rem; }
 .sora-story-controls button { padding: 0.42rem 0.6rem; border: 1px solid rgba(211, 234, 247, 0.17); background: rgba(4, 14, 25, 0.65); color: rgba(230, 241, 248, 0.7); cursor: pointer; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -687,8 +685,13 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
     --story-mobile-bottom: max(0.65rem, env(safe-area-inset-bottom));
     --story-dialogue-mobile-height: clamp(220px, 29svh, 244px);
   }
-  .sora-story-character { top: auto; right: -34rem; bottom: -5rem; width: 1180px; }
-  .sora-story-questions { bottom: calc(var(--story-mobile-bottom) + var(--story-dialogue-mobile-height) + 0.55rem); }
+  .sora-story-character { top: auto; right: auto; bottom: max(6rem, env(safe-area-inset-bottom)); left: 50%; width: 980px; margin-left: -490px; }
+  .sora-story-questions {
+    bottom: calc(var(--story-mobile-bottom) + var(--story-dialogue-mobile-height) + 0.55rem);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .sora-story-questions::-webkit-scrollbar { display: none; }
   .sora-story-dialogue {
     bottom: var(--story-mobile-bottom);
     height: var(--story-dialogue-mobile-height);

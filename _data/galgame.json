@@ -4,7 +4,7 @@
     "name": "Sora",
     "nameJa": "一ノ瀬 空",
     "expressionBase": "/assets/galgame/character/sprites/",
-    "assetVersion": "20260819-mobile-layout-18",
+    "assetVersion": "20260819-mobile-story-19",
     "expressions": [
       { "id": "neutral", "label": "Neutral", "labelJa": "通常" },
       { "id": "thoughtful", "label": "Thoughtful", "labelJa": "考える" },

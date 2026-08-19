@@ -291,7 +291,7 @@
       state.activeCue = index;
       setExpression(cues[index].expression, cues[index].motion);
     }
-    if (state.activeSurface === "story") {
+    if (state.activeSurface === "story" && elements.storyProgress) {
       var safeDuration = Math.max(duration || state.estimatedDuration, 0.1);
       elements.storyProgress.style.width = Math.min(100, (seconds / safeDuration) * 100) + "%";
     }
@@ -306,7 +306,7 @@
       var finalCue = cues[cues.length - 1];
       setExpression(finalCue.expression, finalCue.motion);
     }
-    if (surface === "story") elements.storyProgress.style.width = "100%";
+    if (surface === "story" && elements.storyProgress) elements.storyProgress.style.width = "100%";
     state.activeLine = null;
     window.cancelAnimationFrame(state.frame);
     state.frame = 0;
