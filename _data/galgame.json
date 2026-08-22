@@ -6,7 +6,11 @@
     "expressionBase": "/assets/galgame/character/library/legacy/",
     "expressionExtension": ".webp",
     "libraryBase": "/assets/galgame/character/library/",
-    "assetVersion": "20260823-story-prime-30",
+    "assetVersion": "20260823-closed-eyes-31",
+    "nonBlinkingExpressions": [
+      "calm",
+      "pout"
+    ],
     "defaultPose": "wave",
     "defaultOutfit": "casual",
     "poses": [

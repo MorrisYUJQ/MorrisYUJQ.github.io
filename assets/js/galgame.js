@@ -99,6 +99,10 @@
     return assetUrl((data.character.libraryBase || "/assets/galgame/character/library/") + section + "/" + name + ".webp") + version;
   }
 
+  function expressionCanBlink(expression) {
+    return (data.character.nonBlinkingExpressions || []).indexOf(expression) < 0;
+  }
+
   function poseItem(id) {
     return (data.character.poses || []).find(function (item) { return item.id === id; });
   }
@@ -240,6 +244,8 @@
 
   function cancelBlinkFrames() {
     state.blinkToken += 1;
+    window.clearTimeout(state.blinkTimer);
+    state.blinkTimer = 0;
     state.blinkFrameTimers.forEach(window.clearTimeout);
     state.blinkFrameTimers = [];
     clearStoryBlinkOverlay();
@@ -265,13 +271,17 @@
   }
 
   function scheduleNextBlink() {
-    if (!state.blinkReady || state.blinkTimer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!state.blinkReady || state.blinkTimer || !expressionCanBlink(state.currentExpression) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var testing = new URLSearchParams(window.location.search).has("blink-test");
     state.blinkTimer = window.setTimeout(runBlink, testing ? 700 : 7000 + Math.random() * 5000);
   }
 
   function runBlink() {
     state.blinkTimer = 0;
+    if (!expressionCanBlink(state.currentExpression)) {
+      clearStoryBlinkOverlay();
+      return;
+    }
     var token = ++state.blinkToken;
     var expression = state.currentExpression;
     var half = state.preloaded[expression + ":half"];
@@ -316,7 +326,7 @@
     preloadExpression(expression);
     restartStoryMotion(motion);
     var storyReady = displayExpressionFrame(expression, "");
-    scheduleNextBlink();
+    if (expressionCanBlink(expression)) scheduleNextBlink();
     return storyReady;
   }
 
