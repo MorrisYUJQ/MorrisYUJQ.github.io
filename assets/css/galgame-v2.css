@@ -421,10 +421,11 @@ body.sora-story-open { overflow: hidden; }
 .sora-story-chapter strong { display: block; }
 .sora-story-chapter small { color: rgba(220, 237, 248, 0.56); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .sora-story-chapter strong { margin-top: 0.2rem; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 400; }
-.sora-story-character { position: absolute; z-index: 2; right: clamp(-7rem, -4vw, -2rem); bottom: clamp(10.5rem, 20vh, 13rem); width: min(60vw, 1040px); opacity: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.34)); translate: var(--story-character-x, 0vw) var(--story-character-y, 0vh); transform-origin: 50% 100%; transition: opacity 140ms ease; }
+.sora-story-character { position: absolute; z-index: 2; right: clamp(-7rem, -4vw, -2rem); bottom: clamp(10.5rem, 20vh, 13rem); width: min(60vw, 1040px); opacity: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.34)); translate: var(--story-character-x, 0vw) var(--story-character-y, 0vh); transform-origin: 50% 100%; transition: opacity 140ms ease; will-change: transform, translate, opacity; }
 .sora-story-character.is-preparing { opacity: 0; }
 .sora-story-character-frame { position: relative; width: 100%; aspect-ratio: 1680 / 1020; contain: paint; transform: translateZ(0); }
-.sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); will-change: opacity; }
+.sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); transition: opacity 120ms linear; will-change: opacity; }
+.sora-story-sprite-set.is-incoming { z-index: 1; }
 .sora-story-sprite-set.is-active { opacity: 1; }
 .sora-story-blink-overlay {
   position: absolute;
@@ -460,22 +461,23 @@ body.sora-story-open { overflow: hidden; }
 .galgame-skip-link:focus { transform: none; }
 .galgame-noscript { margin: 0; padding: 1rem; background: #fff3c6; color: #30270e; text-align: center; }
 
-@keyframes sora-enter { from { transform: translateX(40px); } to { transform: none; } }
-@keyframes sora-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-@keyframes sora-bounce { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-9px); } }
-@keyframes sora-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes sora-enter { 0% { transform: translateX(44px); } 68% { transform: translateX(-2px); } 100% { transform: translateX(0); } }
+@keyframes sora-nod { 0%, 100% { transform: translateY(0); } 42% { transform: translateY(5px); } 72% { transform: translateY(-1px); } }
+@keyframes sora-bounce { 0%, 100% { transform: translateY(0); } 32% { transform: translateY(-10px); } 58% { transform: translateY(2px); } 78% { transform: translateY(-2px); } }
+@keyframes sora-tilt { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(-0.8deg) translateY(-2px); } }
+@keyframes sora-shake { 0%, 100% { transform: translateX(0); } 16%, 48%, 80% { transform: translateX(-4px); } 32%, 64% { transform: translateX(4px); } }
 @keyframes sora-breathe { 50% { transform: translateY(-3px) scale(1.002); } }
-@keyframes sora-shiver { 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }
-@keyframes sora-tremble { 50% { transform: translate(2px, -2px); } }
+@keyframes sora-shiver { 0%, 100% { transform: translate(0, 0); } 20%, 60% { transform: translate(-3px, 1px); } 40%, 80% { transform: translate(3px, -1px); } }
+@keyframes sora-tremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(1px, 2px); } }
 @keyframes sora-sway { 50% { transform: rotate(-0.65deg); } }
-.sora-story-character[data-motion="enter"] { animation: sora-enter 420ms ease both; }
+.sora-story-character[data-motion="enter"] { animation: sora-enter 520ms cubic-bezier(0.22, 0.8, 0.24, 1) both; }
 .sora-story-character[data-motion="breathe"] { animation: sora-breathe 4.8s ease-in-out infinite; }
-.sora-story-character[data-motion="nod"] { animation: sora-nod 300ms steps(1, end); }
-.sora-story-character[data-motion="bounce"] { animation: sora-bounce 460ms steps(1, end); }
-.sora-story-character[data-motion="tilt"] { animation: sora-shake 520ms steps(1, end); }
-.sora-story-character[data-motion="shake"] { animation: sora-shake 700ms steps(1, end) 2; }
-.sora-story-character[data-motion="shiver"] { animation: sora-shiver 420ms steps(6, end) 2; }
-.sora-story-character[data-motion="tremble"] { animation: sora-tremble 160ms steps(2, end) 5; }
+.sora-story-character[data-motion="nod"] { animation: sora-nod 420ms cubic-bezier(0.33, 0, 0.2, 1); }
+.sora-story-character[data-motion="bounce"] { animation: sora-bounce 560ms cubic-bezier(0.22, 0.75, 0.25, 1); }
+.sora-story-character[data-motion="tilt"] { animation: sora-tilt 620ms ease-in-out; }
+.sora-story-character[data-motion="shake"] { animation: sora-shake 760ms ease-in-out; }
+.sora-story-character[data-motion="shiver"] { animation: sora-shiver 520ms linear 2; }
+.sora-story-character[data-motion="tremble"] { animation: sora-tremble 220ms linear 4; }
 .sora-story-character[data-motion="sway"] { animation: sora-sway 2.4s ease-in-out 2; }
 
 @media (max-width: 1080px) {

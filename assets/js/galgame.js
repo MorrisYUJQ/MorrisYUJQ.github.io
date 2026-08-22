@@ -211,19 +211,33 @@
     var token = ++state.spriteToken;
     state.storySpriteReady = prepareStorySet(next, presentationPaths(expression, "")).then(function (ready) {
       if (!ready || token !== state.spriteToken) return false;
-      next.classList.add("is-active");
-      state.storySpriteIndex = nextIndex;
       return new Promise(function (resolve) {
         window.requestAnimationFrame(function () {
+          if (token !== state.spriteToken) {
+            resolve(false);
+            return;
+          }
+          next.classList.add("is-incoming");
+          next.classList.remove("is-active");
+          void next.offsetWidth;
           window.requestAnimationFrame(function () {
             if (token !== state.spriteToken) {
               resolve(false);
               return;
             }
-            elements.storySpriteSets.forEach(function (set, index) {
-              if (index !== state.storySpriteIndex) set.classList.remove("is-active");
-            });
-            resolve(true);
+            next.classList.add("is-active");
+            state.storySpriteIndex = nextIndex;
+            window.setTimeout(function () {
+              if (token !== state.spriteToken) {
+                resolve(false);
+                return;
+              }
+              elements.storySpriteSets.forEach(function (set, index) {
+                set.classList.remove("is-incoming");
+                if (index !== state.storySpriteIndex) set.classList.remove("is-active");
+              });
+              resolve(true);
+            }, 128);
           });
         });
       });
