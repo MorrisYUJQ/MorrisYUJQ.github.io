@@ -94,15 +94,17 @@
         <button class="sora-assistant-story" type="button" data-story-open>Let Sora introduce the full profile <span aria-hidden="true">→</span></button>
       </aside>
 
-      <button class="sora-dock" type="button" data-assistant-toggle aria-expanded="false" aria-label="Open Sora assistant">
-        <span class="sora-dock-bubble">Need a guide?</span>
-        <img data-assistant-sprite
-             src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
-             alt=""
-             width="1680"
-             height="1020">
-        <span class="sora-dock-label">Ask Sora</span>
-      </button>
+      <div class="sora-dock">
+        <button class="sora-dock-character" type="button" data-sora-nyan aria-label="Play Sora's nyan">
+          <span class="sora-dock-bubble">Need a guide?</span>
+          <img data-assistant-sprite
+               src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+               alt=""
+               width="1680"
+               height="1020">
+        </button>
+        <button class="sora-dock-label" type="button" data-assistant-toggle aria-expanded="false" aria-label="Open Sora assistant">Ask Sora</button>
+      </div>
 
       <section class="sora-story" data-story aria-hidden="true" aria-label="Sora Story mode">
         <div class="sora-story-background" aria-hidden="true"></div>

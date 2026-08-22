@@ -22,6 +22,7 @@
     assistantSubtitle: root.querySelector("[data-assistant-subtitle]"),
     assistantQuestions: root.querySelector("[data-assistant-questions]"),
     assistantSprite: root.querySelector("[data-assistant-sprite]"),
+    soraNyan: root.querySelector("[data-sora-nyan]"),
     heroSprite: root.querySelector("[data-hero-sprite]"),
     story: root.querySelector("[data-story]"),
     storyOpen: root.querySelectorAll("[data-story-open]"),
@@ -566,15 +567,13 @@
     });
   }
 
-  elements.assistantToggle.addEventListener("pointerenter", function () { setDockCat(true); });
-  elements.assistantToggle.addEventListener("pointerleave", function () {
+  elements.soraNyan.addEventListener("pointerenter", function () { setDockCat(true); });
+  elements.soraNyan.addEventListener("pointerleave", function () {
     if (!state.dockCatTimer) setDockCat(false);
   });
-  elements.assistantToggle.addEventListener("pointerdown", function () { setDockCat(true); });
-  elements.assistantToggle.addEventListener("click", function () {
-    playNyan();
-    setAssistant(!state.assistantOpen);
-  });
+  elements.soraNyan.addEventListener("pointerdown", function () { setDockCat(true); });
+  elements.soraNyan.addEventListener("click", playNyan);
+  elements.assistantToggle.addEventListener("click", function () { setAssistant(!state.assistantOpen); });
   elements.assistantOpen.forEach(function (button) {
     button.addEventListener("click", function () { setAssistant(true); });
   });
