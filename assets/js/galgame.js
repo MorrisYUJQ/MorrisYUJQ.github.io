@@ -352,9 +352,9 @@
     var line = state.activeLine;
     var surface = state.activeSurface;
     var cues = line.cues || [];
-    if (cues.length) {
+    if (cues.length && state.activeCue < cues.length - 1) {
       var finalCue = cues[cues.length - 1];
-      setExpression(finalCue.expression, finalCue.motion, finalCue.pose, finalCue.outfit, finalCue.positionX, finalCue.positionY);
+      setExpression(finalCue.expression, "still", finalCue.pose, finalCue.outfit, finalCue.positionX, finalCue.positionY);
     }
     if (surface === "story" && elements.storyProgress) elements.storyProgress.style.width = "100%";
     state.activeLine = null;
