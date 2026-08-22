@@ -420,12 +420,15 @@ body.sora-story-open { overflow: hidden; }
 .sora-story-character-frame { position: relative; width: 100%; aspect-ratio: 1680 / 1020; contain: paint; transform: translateZ(0); }
 .sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); will-change: opacity; }
 .sora-story-sprite-set.is-active { opacity: 1; }
-.sora-story-sprite-set.is-blink-overlay {
+.sora-story-blink-overlay {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  opacity: 1;
-  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
   clip-path: inset(27% 36% 48% 35%);
 }
+.sora-story-blink-overlay.is-visible { opacity: 1; }
 .sora-story-layer { position: absolute; inset: 0; width: 100%; max-width: none; height: auto; margin: 0; pointer-events: none; user-select: none; }
 .sora-story-layer[hidden] { display: none !important; }
 .sora-story-questions { position: absolute; z-index: 12; left: clamp(1rem, 4vw, 4.5rem); bottom: clamp(14.5rem, 27vh, 17.5rem); display: grid; width: min(390px, 34vw); gap: 0.55rem; }

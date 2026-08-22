@@ -156,6 +156,17 @@
                    src="{{ '/assets/galgame/character/library/hair/front.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
             </div>
+            <div class="sora-story-blink-overlay" data-story-blink-overlay aria-hidden="true">
+              <img class="sora-story-layer sora-story-body"
+                   data-story-layer="body"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-face"
+                   data-story-layer="face"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-hair"
+                   data-story-layer="hair"
+                   alt="" width="1680" height="1020">
+            </div>
           </div>
         </div>
 
@@ -179,6 +190,9 @@
       </section>
 
       <audio data-voice preload="metadata"></audio>
+      <audio data-nyan-voice
+             src="{{ '/assets/galgame/audio/sora-nyan.ogg' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+             preload="auto"></audio>
     </div>
 
     <noscript><p class="galgame-noscript">JavaScript is disabled. The complete profile remains available above.</p></noscript>

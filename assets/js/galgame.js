@@ -27,6 +27,7 @@
     storyOpen: root.querySelectorAll("[data-story-open]"),
     storyClose: root.querySelector("[data-story-close]"),
     storySpriteSets: root.querySelectorAll("[data-story-sprite-set]"),
+    storyBlinkOverlay: root.querySelector("[data-story-blink-overlay]"),
     storyCharacter: root.querySelector("[data-story-character]"),
     storyDialogue: root.querySelector(".sora-story-dialogue"),
     storyJapanese: root.querySelector("[data-story-japanese]"),
@@ -42,6 +43,7 @@
     storySkip: root.querySelector("[data-story-skip]"),
     storyMute: root.querySelector("[data-story-mute]"),
     audio: root.querySelector("[data-voice]"),
+    nyanAudio: root.querySelector("[data-nyan-voice]"),
     hero: root.querySelector(".portfolio-hero"),
     menuToggle: root.querySelector("[data-menu-toggle]"),
     pageNav: root.querySelector("[data-page-nav]")
@@ -70,6 +72,8 @@
     preloaded: {},
     presentationPreloaded: {},
     blinkReady: false,
+    dockCatActive: false,
+    dockCatTimer: 0,
     currentExpression: "neutral",
     currentPose: data.character.defaultPose || "wave",
     currentOutfit: data.character.defaultOutfit || "casual",
@@ -180,21 +184,16 @@
   }
 
   function clearStoryBlinkOverlay() {
-    elements.storySpriteSets.forEach(function (set) {
-      set.classList.remove("is-blink-overlay");
-    });
+    if (elements.storyBlinkOverlay) elements.storyBlinkOverlay.classList.remove("is-visible");
   }
 
   function displayStoryBlinkOverlay(expression, blinkFrame) {
-    if (!elements.storySpriteSets.length) return;
+    if (!elements.storyBlinkOverlay) return;
     if (!(poseItem(state.currentPose) || {}).faceGroup) return;
-    var overlayIndex = state.storySpriteIndex === 0 ? 1 : 0;
-    var overlay = elements.storySpriteSets[overlayIndex];
     var blinkToken = state.blinkToken;
-    prepareStorySet(overlay, presentationPaths(expression, blinkFrame)).then(function (ready) {
+    prepareStorySet(elements.storyBlinkOverlay, presentationPaths(expression, blinkFrame)).then(function (ready) {
       if (!ready || blinkToken !== state.blinkToken) return;
-      overlay.classList.remove("is-active");
-      overlay.classList.add("is-blink-overlay");
+      elements.storyBlinkOverlay.classList.add("is-visible");
     });
   }
 
@@ -222,7 +221,7 @@
   function displayExpressionFrame(expression, blinkFrame) {
     var path = expressionPath(expression, blinkFrame);
     if (elements.heroSprite) elements.heroSprite.src = path;
-    if (elements.assistantSprite) elements.assistantSprite.src = path;
+    if (elements.assistantSprite && !state.dockCatActive) elements.assistantSprite.src = path;
     if (blinkFrame) {
       displayStoryBlinkOverlay(expression, blinkFrame);
     } else {
@@ -234,6 +233,26 @@
     state.blinkToken += 1;
     state.blinkFrameTimers.forEach(window.clearTimeout);
     state.blinkFrameTimers = [];
+    clearStoryBlinkOverlay();
+  }
+
+  function setDockCat(active) {
+    window.clearTimeout(state.dockCatTimer);
+    state.dockCatTimer = 0;
+    state.dockCatActive = active;
+    if (elements.assistantSprite) {
+      elements.assistantSprite.src = expressionPath(active ? "cat-mouth" : state.currentExpression, "");
+    }
+  }
+
+  function playNyan() {
+    if (!elements.nyanAudio) return;
+    elements.nyanAudio.pause();
+    elements.nyanAudio.currentTime = 0;
+    var promise = elements.nyanAudio.play();
+    if (promise && typeof promise.catch === "function") promise.catch(function () {});
+    setDockCat(true);
+    state.dockCatTimer = window.setTimeout(function () { setDockCat(false); }, 900);
   }
 
   function scheduleNextBlink() {
@@ -547,7 +566,15 @@
     });
   }
 
-  elements.assistantToggle.addEventListener("click", function () { setAssistant(!state.assistantOpen); });
+  elements.assistantToggle.addEventListener("pointerenter", function () { setDockCat(true); });
+  elements.assistantToggle.addEventListener("pointerleave", function () {
+    if (!state.dockCatTimer) setDockCat(false);
+  });
+  elements.assistantToggle.addEventListener("pointerdown", function () { setDockCat(true); });
+  elements.assistantToggle.addEventListener("click", function () {
+    playNyan();
+    setAssistant(!state.assistantOpen);
+  });
   elements.assistantOpen.forEach(function (button) {
     button.addEventListener("click", function () { setAssistant(true); });
   });
