@@ -6,7 +6,7 @@
     "expressionBase": "/assets/galgame/character/library/legacy/",
     "expressionExtension": ".webp",
     "libraryBase": "/assets/galgame/character/library/",
-    "assetVersion": "20260823-nyan-split-29",
+    "assetVersion": "20260823-story-prime-30",
     "defaultPose": "wave",
     "defaultOutfit": "casual",
     "poses": [
@@ -210,7 +210,7 @@
     "audio": "intro.mp3",
     "cues": [
       {
-        "at": 0.1,
+        "at": 0,
         "expression": "neutral",
         "motion": "enter",
         "pose": "relaxed",

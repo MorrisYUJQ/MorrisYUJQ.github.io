@@ -421,7 +421,8 @@ body.sora-story-open { overflow: hidden; }
 .sora-story-chapter strong { display: block; }
 .sora-story-chapter small { color: rgba(220, 237, 248, 0.56); font-size: 0.55rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .sora-story-chapter strong { margin-top: 0.2rem; font-family: Georgia, serif; font-size: 1.15rem; font-weight: 400; }
-.sora-story-character { position: absolute; z-index: 2; right: clamp(-7rem, -4vw, -2rem); bottom: clamp(10.5rem, 20vh, 13rem); width: min(60vw, 1040px); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.34)); translate: var(--story-character-x, 0vw) var(--story-character-y, 0vh); transform-origin: 50% 100%; }
+.sora-story-character { position: absolute; z-index: 2; right: clamp(-7rem, -4vw, -2rem); bottom: clamp(10.5rem, 20vh, 13rem); width: min(60vw, 1040px); opacity: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.34)); translate: var(--story-character-x, 0vw) var(--story-character-y, 0vh); transform-origin: 50% 100%; transition: opacity 140ms ease; }
+.sora-story-character.is-preparing { opacity: 0; }
 .sora-story-character-frame { position: relative; width: 100%; aspect-ratio: 1680 / 1020; contain: paint; transform: translateZ(0); }
 .sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); will-change: opacity; }
 .sora-story-sprite-set.is-active { opacity: 1; }

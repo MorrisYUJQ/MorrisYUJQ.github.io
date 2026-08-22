@@ -66,6 +66,7 @@
     autoTimer: 0,
     typingTimer: 0,
     storySpriteIndex: 0,
+    storySpriteReady: Promise.resolve(false),
     spriteToken: 0,
     blinkToken: 0,
     blinkTimer: 0,
@@ -199,24 +200,31 @@
   }
 
   function displayStorySprite(expression) {
-    if (!elements.storySpriteSets.length) return;
+    if (!elements.storySpriteSets.length) return Promise.resolve(false);
     clearStoryBlinkOverlay();
     var nextIndex = state.storySpriteIndex === 0 ? 1 : 0;
     var next = elements.storySpriteSets[nextIndex];
     var token = ++state.spriteToken;
-    prepareStorySet(next, presentationPaths(expression, "")).then(function (ready) {
-      if (!ready || token !== state.spriteToken) return;
+    state.storySpriteReady = prepareStorySet(next, presentationPaths(expression, "")).then(function (ready) {
+      if (!ready || token !== state.spriteToken) return false;
       next.classList.add("is-active");
       state.storySpriteIndex = nextIndex;
-      window.requestAnimationFrame(function () {
+      return new Promise(function (resolve) {
         window.requestAnimationFrame(function () {
-          if (token !== state.spriteToken) return;
-          elements.storySpriteSets.forEach(function (set, index) {
-            if (index !== state.storySpriteIndex) set.classList.remove("is-active");
+          window.requestAnimationFrame(function () {
+            if (token !== state.spriteToken) {
+              resolve(false);
+              return;
+            }
+            elements.storySpriteSets.forEach(function (set, index) {
+              if (index !== state.storySpriteIndex) set.classList.remove("is-active");
+            });
+            resolve(true);
           });
         });
       });
     });
+    return state.storySpriteReady;
   }
 
   function displayExpressionFrame(expression, blinkFrame) {
@@ -307,8 +315,9 @@
     }
     preloadExpression(expression);
     restartStoryMotion(motion);
-    displayExpressionFrame(expression, "");
+    var storyReady = displayExpressionFrame(expression, "");
     scheduleNextBlink();
+    return storyReady;
   }
 
   function clearPlayback() {
@@ -489,7 +498,7 @@
     playLine(question.answer, "story");
   }
 
-  function setStoryTopic(topicId) {
+  function setStoryTopic(topicId, preserveCharacter) {
     var nextIndex = data.topics.findIndex(function (topic) { return topic.id === topicId; });
     if (nextIndex < 0) nextIndex = 0;
     clearPlayback();
@@ -504,16 +513,20 @@
       button.classList.toggle("is-active", button.dataset.storyTopic === topic.id);
     });
     renderStoryQuestions(topic);
-    setExpression("neutral", "still");
+    if (!preserveCharacter) setExpression("neutral", "still");
   }
 
   function openStory() {
     if (state.assistantOpen) setAssistant(false);
+    if (elements.storyCharacter) elements.storyCharacter.classList.add("is-preparing");
     state.storyOpen = true;
     document.body.classList.add("sora-story-open");
     elements.story.setAttribute("aria-hidden", "false");
-    setStoryTopic(data.topics[0].id);
+    setStoryTopic(data.topics[0].id, true);
     playLine(data.intro, "story");
+    Promise.resolve(state.storySpriteReady).then(function () {
+      if (state.storyOpen && elements.storyCharacter) elements.storyCharacter.classList.remove("is-preparing");
+    });
     window.setTimeout(function () { elements.storyClose.focus(); }, 280);
   }
 
@@ -524,6 +537,7 @@
     clearPlayback();
     document.body.classList.remove("sora-story-open");
     elements.story.setAttribute("aria-hidden", "true");
+    if (elements.storyCharacter) elements.storyCharacter.classList.remove("is-preparing");
     setExpression("neutral", "breathe");
     if (elements.storyOpen.length) elements.storyOpen[0].focus();
   }
