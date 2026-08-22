@@ -3,20 +3,188 @@
   "character": {
     "name": "Sora",
     "nameJa": "一ノ瀬 空",
-    "expressionBase": "/assets/galgame/character/sprites/",
-    "assetVersion": "20260820-sprite-handoff-20",
+    "expressionBase": "/assets/galgame/character/library/legacy/",
+    "expressionExtension": ".webp",
+    "libraryBase": "/assets/galgame/character/library/",
+    "assetVersion": "20260823-back-no-face-23",
+    "defaultPose": "wave",
+    "defaultOutfit": "casual",
+    "poses": [
+      {
+        "id": "wave",
+        "label": "Front · Wave",
+        "labelJa": "正面・手を上げる",
+        "faceGroup": "front"
+      },
+      {
+        "id": "relaxed",
+        "label": "Front · Relaxed",
+        "labelJa": "正面・自然体",
+        "faceGroup": "front"
+      },
+      {
+        "id": "clasped",
+        "label": "Front · Clasped",
+        "labelJa": "正面・両手",
+        "faceGroup": "center"
+      },
+      {
+        "id": "profile",
+        "label": "Profile",
+        "labelJa": "横顔",
+        "faceGroup": "profile",
+        "unavailableOutfits": [
+          "kimono"
+        ]
+      },
+      {
+        "id": "back",
+        "label": "Back",
+        "labelJa": "後ろ姿",
+        "faceGroup": null,
+        "unavailableOutfits": [
+          "kimono"
+        ]
+      }
+    ],
+    "outfits": [
+      {
+        "id": "casual",
+        "label": "Pink knit",
+        "labelJa": "ピンクの私服"
+      },
+      {
+        "id": "cat-hoodie",
+        "label": "Cat hoodie",
+        "labelJa": "猫耳ルームウェア"
+      },
+      {
+        "id": "winter",
+        "label": "Winter coat",
+        "labelJa": "冬のコート"
+      },
+      {
+        "id": "kimono",
+        "label": "Kimono",
+        "labelJa": "着物"
+      },
+      {
+        "id": "maid",
+        "label": "Maid dress",
+        "labelJa": "メイド服"
+      },
+      {
+        "id": "black-cat",
+        "label": "Black cat",
+        "labelJa": "黒猫ドレス"
+      },
+      {
+        "id": "red-dress",
+        "label": "Red dress",
+        "labelJa": "赤いドレス"
+      },
+      {
+        "id": "gothic",
+        "label": "Monochrome gothic",
+        "labelJa": "モノクロゴシック"
+      },
+      {
+        "id": "cardigan",
+        "label": "Red cardigan",
+        "labelJa": "赤いカーディガン"
+      }
+    ],
     "expressions": [
-      { "id": "neutral", "label": "Neutral", "labelJa": "通常" },
-      { "id": "thoughtful", "label": "Thoughtful", "labelJa": "考える" },
-      { "id": "smile", "label": "Smile", "labelJa": "微笑み" },
-      { "id": "soft", "label": "Soft", "labelJa": "やさしい" },
-      { "id": "surprised", "label": "Surprised", "labelJa": "びっくり" },
-      { "id": "happy", "label": "Happy", "labelJa": "うれしい" },
-      { "id": "curious", "label": "Curious", "labelJa": "興味津々" },
-      { "id": "bashful", "label": "Bashful", "labelJa": "照れ" },
-      { "id": "worried", "label": "Worried", "labelJa": "心配" },
-      { "id": "focused", "label": "Focused", "labelJa": "真剣" },
-      { "id": "delighted", "label": "Delighted", "labelJa": "大喜び" }
+      {
+        "id": "neutral",
+        "label": "Neutral",
+        "labelJa": "通常"
+      },
+      {
+        "id": "thoughtful",
+        "label": "Thoughtful",
+        "labelJa": "考える"
+      },
+      {
+        "id": "smile",
+        "label": "Smile",
+        "labelJa": "微笑み"
+      },
+      {
+        "id": "soft",
+        "label": "Soft",
+        "labelJa": "やさしい"
+      },
+      {
+        "id": "surprised",
+        "label": "Surprised",
+        "labelJa": "びっくり"
+      },
+      {
+        "id": "happy",
+        "label": "Happy",
+        "labelJa": "うれしい"
+      },
+      {
+        "id": "curious",
+        "label": "Curious",
+        "labelJa": "興味津々"
+      },
+      {
+        "id": "bashful",
+        "label": "Bashful",
+        "labelJa": "照れ"
+      },
+      {
+        "id": "worried",
+        "label": "Worried",
+        "labelJa": "心配"
+      },
+      {
+        "id": "focused",
+        "label": "Focused",
+        "labelJa": "真剣"
+      },
+      {
+        "id": "delighted",
+        "label": "Delighted",
+        "labelJa": "大喜び"
+      },
+      {
+        "id": "calm",
+        "label": "Closed-eye smile",
+        "labelJa": "目を閉じて微笑む"
+      },
+      {
+        "id": "displeased",
+        "label": "Gentle smile",
+        "labelJa": "穏やかな笑顔"
+      },
+      {
+        "id": "teasing",
+        "label": "Playful",
+        "labelJa": "からかい"
+      },
+      {
+        "id": "pout",
+        "label": "Eyes closed",
+        "labelJa": "目を閉じる"
+      },
+      {
+        "id": "angry",
+        "label": "Overwhelmed",
+        "labelJa": "いっぱいいっぱい"
+      },
+      {
+        "id": "flustered",
+        "label": "Comical panic",
+        "labelJa": "コミカルな動揺"
+      },
+      {
+        "id": "cat-mouth",
+        "label": "Cat mouth",
+        "labelJa": "猫猫嘴・ω"
+      }
     ]
   },
   "assistantGreeting": {
@@ -24,18 +192,34 @@
     "en": "Hey, Sora here. Where should we start? Pick whatever catches your eye. If things get technical, I’ll break them down for you.",
     "audio": "assistant-greeting.mp3",
     "cues": [
-      { "at": 0, "expression": "smile", "motion": "nod" },
-      { "at": 3.8, "expression": "thoughtful", "motion": "tilt" }
-    ]
+      {
+        "at": 0,
+        "expression": "neutral",
+        "motion": "enter",
+        "pose": "clasped",
+        "outfit": "cat-hoodie",
+        "positionX": 0,
+        "positionY": 13
+      }
+    ],
+    "dialogueOpacity": 0.45
   },
   "intro": {
     "ja": "こんばんはー！ 一ノ瀬空です。今日はあいつのことを、私が案内してあげる。研究って聞くだけで身構えなくていいよ。ゲームのチュートリアルみたいに、ひとつずつ見れば平気だから。",
     "en": "Good evening! I’m Sora. Today I’ll show you around that guy’s profile. Don’t tense up just because it says ‘research.’ Think of it as a game tutorial: one step at a time.",
     "audio": "intro.mp3",
     "cues": [
-      { "at": 0, "expression": "neutral", "motion": "enter" },
-      { "at": 5.2, "expression": "smile", "motion": "nod" }
-    ]
+      {
+        "at": 0.1,
+        "expression": "neutral",
+        "motion": "enter",
+        "pose": "relaxed",
+        "outfit": "winter",
+        "positionX": 0,
+        "positionY": 13
+      }
+    ],
+    "dialogueOpacity": 0.45
   },
   "topics": [
     {
@@ -50,9 +234,35 @@
             "en": "Morris? That guy is now a PhD researcher in Computing at PolyU, working on the complicated problems between people and technology. I’m the one making all of that understandable, of course.",
             "audio": "welcome-who.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "tilt" },
-              { "at": 6.2, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "surprised",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 7.31,
+                "expression": "bashful",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 12.68,
+                "expression": "focused",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -62,8 +272,26 @@
             "en": "Follow the sections in order or jump straight to any question you like. Start anywhere—your save data is perfectly safe.",
             "audio": "welcome-how.mp3",
             "cues": [
-              { "at": 0, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "worried",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 8.76,
+                "expression": "calm",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]
@@ -80,9 +308,35 @@
             "en": "He studied hospitality in Switzerland, worked in investment and hotel operations, and then moved into AI research. Those paths may look unrelated, but that guy connected them into one route. It is rather interesting, isn’t it?",
             "audio": "about-background.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "tilt" },
-              { "at": 6.5, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "thoughtful",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 7.44,
+                "expression": "smile",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 13.84,
+                "expression": "cat-mouth",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -92,9 +346,53 @@
             "en": "A higher score and then we are done—that is not the kind of research he wants. He wants AI to make reading, choosing, and connecting with others a little easier. The broad direction is AI for Social Good.",
             "audio": "about-motivation.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "still" },
-              { "at": 6.5, "expression": "soft", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "neutral",
+                "motion": "breathe",
+                "pose": "clasped",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 1.34,
+                "expression": "smile",
+                "motion": "breathe",
+                "pose": "clasped",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 2.82,
+                "expression": "surprised",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 6.85,
+                "expression": "pout",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 12.76,
+                "expression": "calm",
+                "motion": "nod",
+                "pose": "relaxed",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]
@@ -111,9 +409,35 @@
             "en": "The umbrella is AI for Social Good. His work spans graph learning and recommendation, accessibility, hospitality and tourism, and even relationships between people and AI. The topic list keeps growing—very like that guy.",
             "audio": "research-focus.mp3",
             "cues": [
-              { "at": 0, "expression": "neutral", "motion": "still" },
-              { "at": 6.5, "expression": "thoughtful", "motion": "tilt" }
-            ]
+              {
+                "at": 0,
+                "expression": "thoughtful",
+                "motion": "bounce",
+                "pose": "wave",
+                "outfit": "casual",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 4.13,
+                "expression": "surprised",
+                "motion": "nod",
+                "pose": "clasped",
+                "outfit": "casual",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 12.68,
+                "expression": "neutral",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "casual",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -123,9 +447,35 @@
             "en": "MEICN-GAT. It sounds like a special move, doesn’t it? It is actually a recommendation model combining multi-level interests, expert capsules, and graph attention—and it is now published in Information Sciences.",
             "audio": "research-meicn.mp3",
             "cues": [
-              { "at": 0, "expression": "surprised", "motion": "tilt" },
-              { "at": 7.5, "expression": "happy", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "smile",
+                "motion": "nod",
+                "pose": "profile",
+                "outfit": "cat-hoodie",
+                "positionX": -7,
+                "positionY": 13
+              },
+              {
+                "at": 4.77,
+                "expression": "neutral",
+                "motion": "nod",
+                "pose": "clasped",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 13.21,
+                "expression": "calm",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -135,10 +485,44 @@
             "en": "His first journal paper, MEICN-GAT, is published in Information Sciences. DFT-GEN is public on arXiv and is being prepared for CHI. Two private studies bring MEICN-GAT and DFT-GEN into vertical hospitality and tourism applications. Another CHI submission in preparation studies a virtual companion technology probe deployed on QQ. Their titles stay private until he is ready to announce them.",
             "audio": "research-publications.mp3",
             "cues": [
-              { "at": 0, "expression": "neutral", "motion": "still" },
-              { "at": 9.5, "expression": "thoughtful", "motion": "tilt" },
-              { "at": 19.0, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "smile",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 6.61,
+                "expression": "bashful",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 12.35,
+                "expression": "displeased",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "gothic",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 26.14,
+                "expression": "smile",
+                "motion": "still",
+                "pose": "profile",
+                "outfit": "gothic",
+                "positionX": -7,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -148,9 +532,17 @@
             "en": "What forms of virtual companionship might feel natural to anime and otaku users? To explore that question, he deployed a working companion on QQ as a technology probe. It does not claim to be the finished answer; it uses everyday interaction to discover what possible forms could look like.",
             "audio": "research-companion.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "still" },
-              { "at": 8.5, "expression": "soft", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "flustered",
+                "motion": "enter",
+                "pose": "relaxed",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -160,9 +552,26 @@
             "en": "Impressive technology does not automatically help people who actually need support. What he cares about is whose experience changes beyond the metric. That is why accessibility, hospitality, and virtual companion AI share the same root.",
             "audio": "research-social-good.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "still" },
-              { "at": 6.5, "expression": "soft", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "soft",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 5.75,
+                "expression": "calm",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]
@@ -179,9 +588,26 @@
             "en": "After completing his MPhil at PolyU, he formally began a PhD in Computing there in 2026 under the supervision of Prof. Chen Zhang. So this was not the ending—it was the start of the next chapter. With more research themes unlocked, let us see whether that guy can clear them all.",
             "audio": "education-polyu.mp3",
             "cues": [
-              { "at": 0, "expression": "neutral", "motion": "still" },
-              { "at": 7.5, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "neutral",
+                "motion": "nod",
+                "pose": "clasped",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 11.28,
+                "expression": "displeased",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -191,9 +617,26 @@
             "en": "At Les Roches he studied hospitality management and graduated with a 3.79 GPA. That is where he learned to notice what guests feel, where they struggle, and what makes an experience genuinely good.",
             "audio": "education-lesroches.mp3",
             "cues": [
-              { "at": 0, "expression": "thoughtful", "motion": "still" },
-              { "at": 5.8, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "thoughtful",
+                "motion": "nod",
+                "pose": "relaxed",
+                "outfit": "maid",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 5.21,
+                "expression": "calm",
+                "motion": "still",
+                "pose": "relaxed",
+                "outfit": "maid",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]
@@ -210,9 +653,26 @@
             "en": "His experience spans AI research, investment analysis, and hotel operations—three skill trees connected by the same habit of looking closely at real people and real problems.",
             "audio": "experience-industries.mp3",
             "cues": [
-              { "at": 0, "expression": "neutral", "motion": "still" },
-              { "at": 5.5, "expression": "thoughtful", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "neutral",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "casual",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 4.52,
+                "expression": "calm",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "casual",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -222,9 +682,26 @@
             "en": "InterContinental and Grand Kempinski Shanghai. He learned what creates a good guest experience from hotel operations, not only from behind a desk.",
             "audio": "experience-hotels.mp3",
             "cues": [
-              { "at": 0, "expression": "soft", "motion": "still" },
-              { "at": 5.2, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "cat-mouth",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 8.98,
+                "expression": "flustered",
+                "motion": "still",
+                "pose": "clasped",
+                "outfit": "cat-hoodie",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]
@@ -241,9 +718,26 @@
             "en": "Email is the most reliable way to discuss research or collaboration, and you can also visit his GitHub. If you have an interesting idea, send it before that guy adds yet another topic to the list.",
             "audio": "contact-reach.mp3",
             "cues": [
-              { "at": 0, "expression": "smile", "motion": "still" },
-              { "at": 5.8, "expression": "happy", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "worried",
+                "motion": "nod",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              },
+              {
+                "at": 9.41,
+                "expression": "displeased",
+                "motion": "still",
+                "pose": "wave",
+                "outfit": "winter",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         },
         {
@@ -253,9 +747,17 @@
             "en": "He is based between Hong Kong and Ningbo, China, and welcomes cross-domain conversations. Different places and disciplines can produce the most interesting connections.",
             "audio": "contact-location.mp3",
             "cues": [
-              { "at": 0, "expression": "soft", "motion": "still" },
-              { "at": 4.5, "expression": "smile", "motion": "nod" }
-            ]
+              {
+                "at": 0,
+                "expression": "flustered",
+                "motion": "nod",
+                "pose": "relaxed",
+                "outfit": "black-cat",
+                "positionX": 0,
+                "positionY": 13
+              }
+            ],
+            "dialogueOpacity": 0.45
           }
         }
       ]

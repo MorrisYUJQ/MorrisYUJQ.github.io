@@ -128,12 +128,34 @@
 
         <div class="sora-story-character" data-story-character data-motion="enter" aria-hidden="true">
           <div class="sora-story-character-frame">
-            <img class="sora-story-sprite is-active" data-story-sprite="a"
-                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
-                 alt="" width="1680" height="1020">
-            <img class="sora-story-sprite" data-story-sprite="b"
-                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
-                 alt="" width="1680" height="1020">
+            <div class="sora-story-sprite-set is-active" data-story-sprite-set="0">
+              <img class="sora-story-layer sora-story-body"
+                   data-story-layer="body"
+                   src="{{ '/assets/galgame/character/library/bodies/wave-casual.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-face"
+                   data-story-layer="face"
+                   src="{{ '/assets/galgame/character/library/faces/front/neutral.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-hair"
+                   data-story-layer="hair"
+                   src="{{ '/assets/galgame/character/library/hair/front.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+            </div>
+            <div class="sora-story-sprite-set" data-story-sprite-set="1">
+              <img class="sora-story-layer sora-story-body"
+                   data-story-layer="body"
+                   src="{{ '/assets/galgame/character/library/bodies/wave-casual.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-face"
+                   data-story-layer="face"
+                   src="{{ '/assets/galgame/character/library/faces/front/neutral.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+              <img class="sora-story-layer sora-story-hair"
+                   data-story-layer="hair"
+                   src="{{ '/assets/galgame/character/library/hair/front.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                   alt="" width="1680" height="1020">
+            </div>
           </div>
         </div>
 

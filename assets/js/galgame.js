@@ -26,8 +26,9 @@
     story: root.querySelector("[data-story]"),
     storyOpen: root.querySelectorAll("[data-story-open]"),
     storyClose: root.querySelector("[data-story-close]"),
-    storySprites: root.querySelectorAll("[data-story-sprite]"),
+    storySpriteSets: root.querySelectorAll("[data-story-sprite-set]"),
     storyCharacter: root.querySelector("[data-story-character]"),
+    storyDialogue: root.querySelector(".sora-story-dialogue"),
     storyJapanese: root.querySelector("[data-story-japanese]"),
     storySubtitle: root.querySelector("[data-story-subtitle]"),
     storyQuestions: root.querySelector("[data-story-questions]"),
@@ -67,8 +68,13 @@
     blinkTimer: 0,
     blinkFrameTimers: [],
     preloaded: {},
+    presentationPreloaded: {},
     blinkReady: false,
-    currentExpression: "neutral"
+    currentExpression: "neutral",
+    currentPose: data.character.defaultPose || "wave",
+    currentOutfit: data.character.defaultOutfit || "casual",
+    currentPositionX: 0,
+    currentPositionY: 0
   };
 
   function assetUrl(path) {
@@ -79,7 +85,16 @@
   function expressionPath(expression, blinkFrame) {
     var suffix = blinkFrame ? "-blink-" + blinkFrame : "";
     var version = data.character.assetVersion ? "?v=" + encodeURIComponent(data.character.assetVersion) : "";
-    return assetUrl(data.character.expressionBase + expression + suffix + ".png") + version;
+    return assetUrl(data.character.expressionBase + expression + suffix + (data.character.expressionExtension || ".png")) + version;
+  }
+
+  function libraryPath(section, name) {
+    var version = data.character.assetVersion ? "?v=" + encodeURIComponent(data.character.assetVersion) : "";
+    return assetUrl((data.character.libraryBase || "/assets/galgame/character/library/") + section + "/" + name + ".webp") + version;
+  }
+
+  function poseItem(id) {
+    return (data.character.poses || []).find(function (item) { return item.id === id; });
   }
 
   function preloadExpression(expression) {
@@ -104,14 +119,7 @@
   }
 
   function preloadExpressions() {
-    var expressions = (data.character.expressions || [
-      "neutral", "thoughtful", "smile", "soft", "surprised", "happy"
-    ]).map(function (expression) {
-      return typeof expression === "string" ? expression : expression.id;
-    });
-    return Promise.all(
-      expressions.map(preloadExpression)
-    ).then(function () {
+    return preloadExpression("neutral").then(function () {
       state.blinkReady = true;
     });
   }
@@ -120,75 +128,95 @@
     if (!elements.storyCharacter) return;
     elements.storyCharacter.removeAttribute("data-motion");
     void elements.storyCharacter.offsetWidth;
-    elements.storyCharacter.dataset.motion = motion === "breathe" ? "still" : (motion || "still");
+    elements.storyCharacter.dataset.motion = motion || "still";
   }
 
-  function displayStorySprite(path) {
-    if (!elements.storySprites.length) return;
-    elements.storySprites.forEach(function (sprite) {
-      sprite.classList.remove("is-blink-overlay");
+  function preloadPresentationAsset(path) {
+    if (!path) return Promise.resolve("");
+    if (state.presentationPreloaded[path]) return state.presentationPreloaded[path];
+    state.presentationPreloaded[path] = new Promise(function (resolve) {
+      var image = new Image();
+      image.onload = function () {
+        if (typeof image.decode === "function") image.decode().catch(function () {}).then(function () { resolve(path); });
+        else resolve(path);
+      };
+      image.onerror = function () { resolve(""); };
+      image.src = path;
     });
-    var current = elements.storySprites[state.storySpriteIndex];
-    if (current && current.getAttribute("src") === path && current.classList.contains("is-active")) return;
-    var nextIndex = state.storySpriteIndex === 0 ? 1 : 0;
-    var next = elements.storySprites[nextIndex];
-    var token = ++state.spriteToken;
+    return state.presentationPreloaded[path];
+  }
 
-    function commitSprite() {
-      if (token !== state.spriteToken || !next.complete || !next.naturalWidth) return;
-      next.classList.remove("is-blink-overlay");
+  function presentationPaths(expression, blinkFrame) {
+    var pose = poseItem(state.currentPose);
+    var suffix = blinkFrame ? "-blink-" + blinkFrame : "";
+    return {
+      body: libraryPath("bodies", state.currentPose + "-" + state.currentOutfit),
+      face: pose && pose.faceGroup ? libraryPath("faces/" + pose.faceGroup, expression + suffix) : "",
+      hair: pose && pose.faceGroup ? libraryPath("hair", pose.faceGroup) : ""
+    };
+  }
+
+  function prepareStorySet(set, paths) {
+    ["face", "hair"].forEach(function (layer) {
+      if (paths[layer]) return;
+      var node = set.querySelector('[data-story-layer="' + layer + '"]');
+      node.hidden = true;
+      node.removeAttribute("src");
+    });
+    return Promise.all([
+      preloadPresentationAsset(paths.body),
+      preloadPresentationAsset(paths.face),
+      preloadPresentationAsset(paths.hair)
+    ]).then(function (loaded) {
+      if (!loaded[0]) return false;
+      ["body", "face", "hair"].forEach(function (layer, index) {
+        var node = set.querySelector('[data-story-layer="' + layer + '"]');
+        node.hidden = !loaded[index];
+        if (loaded[index] && node.getAttribute("src") !== loaded[index]) node.src = loaded[index];
+        if (!loaded[index]) node.removeAttribute("src");
+      });
+      return true;
+    });
+  }
+
+  function clearStoryBlinkOverlay() {
+    elements.storySpriteSets.forEach(function (set) {
+      set.classList.remove("is-blink-overlay");
+    });
+  }
+
+  function displayStoryBlinkOverlay(expression, blinkFrame) {
+    if (!elements.storySpriteSets.length) return;
+    if (!(poseItem(state.currentPose) || {}).faceGroup) return;
+    var overlayIndex = state.storySpriteIndex === 0 ? 1 : 0;
+    var overlay = elements.storySpriteSets[overlayIndex];
+    var blinkToken = state.blinkToken;
+    prepareStorySet(overlay, presentationPaths(expression, blinkFrame)).then(function (ready) {
+      if (!ready || blinkToken !== state.blinkToken) return;
+      overlay.classList.remove("is-active");
+      overlay.classList.add("is-blink-overlay");
+    });
+  }
+
+  function displayStorySprite(expression) {
+    if (!elements.storySpriteSets.length) return;
+    clearStoryBlinkOverlay();
+    var nextIndex = state.storySpriteIndex === 0 ? 1 : 0;
+    var next = elements.storySpriteSets[nextIndex];
+    var token = ++state.spriteToken;
+    prepareStorySet(next, presentationPaths(expression, "")).then(function (ready) {
+      if (!ready || token !== state.spriteToken) return;
       next.classList.add("is-active");
       state.storySpriteIndex = nextIndex;
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
           if (token !== state.spriteToken) return;
-          elements.storySprites.forEach(function (sprite, index) {
-            if (index !== state.storySpriteIndex) sprite.classList.remove("is-active");
+          elements.storySpriteSets.forEach(function (set, index) {
+            if (index !== state.storySpriteIndex) set.classList.remove("is-active");
           });
         });
       });
-    }
-
-    function decodeAndCommit() {
-      if (typeof next.decode === "function") {
-        next.decode().catch(function () {}).then(commitSprite);
-      } else {
-        commitSprite();
-      }
-    }
-
-    if (next.getAttribute("src") !== path) next.src = path;
-    if (next.complete && next.naturalWidth) {
-      decodeAndCommit();
-    } else {
-      next.addEventListener("load", decodeAndCommit, { once: true });
-    }
-  }
-
-  function clearStoryBlinkOverlay() {
-    elements.storySprites.forEach(function (sprite) {
-      sprite.classList.remove("is-blink-overlay");
     });
-  }
-
-  function displayStoryBlinkOverlay(path) {
-    if (!elements.storySprites.length) return;
-    var overlayIndex = state.storySpriteIndex === 0 ? 1 : 0;
-    var overlay = elements.storySprites[overlayIndex];
-    var blinkToken = state.blinkToken;
-
-    function commitOverlay() {
-      if (blinkToken !== state.blinkToken || !overlay.complete || !overlay.naturalWidth) return;
-      overlay.classList.remove("is-active");
-      overlay.classList.add("is-blink-overlay");
-    }
-
-    if (overlay.getAttribute("src") !== path) overlay.src = path;
-    if (overlay.complete && overlay.naturalWidth) {
-      commitOverlay();
-    } else {
-      overlay.addEventListener("load", commitOverlay, { once: true });
-    }
   }
 
   function displayExpressionFrame(expression, blinkFrame) {
@@ -196,10 +224,9 @@
     if (elements.heroSprite) elements.heroSprite.src = path;
     if (elements.assistantSprite) elements.assistantSprite.src = path;
     if (blinkFrame) {
-      displayStoryBlinkOverlay(path);
+      displayStoryBlinkOverlay(expression, blinkFrame);
     } else {
-      clearStoryBlinkOverlay();
-      displayStorySprite(path);
+      displayStorySprite(expression);
     }
   }
 
@@ -242,10 +269,22 @@
     });
   }
 
-  function setExpression(expression, motion) {
+  function setExpression(expression, motion, pose, outfit, positionX, positionY) {
     if (!expression) return;
     cancelBlinkFrames();
     state.currentExpression = expression;
+    state.currentPose = pose || state.currentPose || data.character.defaultPose || "wave";
+    state.currentOutfit = outfit || state.currentOutfit || data.character.defaultOutfit || "casual";
+    var selectedPose = poseItem(state.currentPose);
+    if (selectedPose && (selectedPose.unavailableOutfits || []).indexOf(state.currentOutfit) >= 0) {
+      state.currentOutfit = data.character.defaultOutfit || "casual";
+    }
+    state.currentPositionX = positionX == null ? state.currentPositionX : Number(positionX);
+    state.currentPositionY = positionY == null ? state.currentPositionY : Number(positionY);
+    if (elements.storyCharacter) {
+      elements.storyCharacter.style.setProperty("--story-character-x", state.currentPositionX + "vw");
+      elements.storyCharacter.style.setProperty("--story-character-y", -state.currentPositionY + "vh");
+    }
     preloadExpression(expression);
     restartStoryMotion(motion);
     displayExpressionFrame(expression, "");
@@ -288,6 +327,10 @@
     var subtitle = surface === "story" ? elements.storySubtitle : elements.assistantSubtitle;
     japanese.textContent = line.ja;
     typeSubtitle(subtitle, line.en);
+    if (surface === "story" && elements.storyDialogue) {
+      var opacity = Math.max(0.2, Math.min(1, Number(line.dialogueOpacity == null ? 0.9 : line.dialogueOpacity)));
+      elements.storyDialogue.style.setProperty("--story-dialogue-opacity", opacity);
+    }
   }
 
   function updateTimeline(seconds, duration) {
@@ -296,7 +339,7 @@
     for (var index = state.activeCue + 1; index < cues.length; index += 1) {
       if (seconds < cues[index].at) break;
       state.activeCue = index;
-      setExpression(cues[index].expression, cues[index].motion);
+      setExpression(cues[index].expression, cues[index].motion, cues[index].pose, cues[index].outfit, cues[index].positionX, cues[index].positionY);
     }
     if (state.activeSurface === "story" && elements.storyProgress) {
       var safeDuration = Math.max(duration || state.estimatedDuration, 0.1);
@@ -311,7 +354,7 @@
     var cues = line.cues || [];
     if (cues.length) {
       var finalCue = cues[cues.length - 1];
-      setExpression(finalCue.expression, finalCue.motion);
+      setExpression(finalCue.expression, finalCue.motion, finalCue.pose, finalCue.outfit, finalCue.positionX, finalCue.positionY);
     }
     if (surface === "story" && elements.storyProgress) elements.storyProgress.style.width = "100%";
     state.activeLine = null;
@@ -342,6 +385,10 @@
     state.activeLine = line;
     state.activeSurface = surface;
     state.activeCue = -1;
+    state.currentPose = data.character.defaultPose || "wave";
+    state.currentOutfit = data.character.defaultOutfit || "casual";
+    state.currentPositionX = 0;
+    state.currentPositionY = 0;
     setDialogue(surface, line);
     var cues = line.cues || [];
     var lastCueTime = cues.length ? cues[cues.length - 1].at : 0;
