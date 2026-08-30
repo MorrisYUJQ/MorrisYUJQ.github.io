@@ -799,17 +799,17 @@
     }, { threshold: 0.14 }).observe(elements.hero);
   }
   pageSnowEngine = createSnowEngine(elements.pageSnow, {
-    minCount: 36,
-    maxCount: 90,
-    areaPerParticle: 18000,
-    minRadius: 0.65,
-    maxRadius: 2.1,
+    minCount: 48,
+    maxCount: 115,
+    areaPerParticle: 13000,
+    minRadius: 0.8,
+    maxRadius: 2.8,
     minSpeed: 0.28,
     maxSpeed: 0.82,
     wind: 0.18,
     sway: 0.1,
-    minAlpha: 0.24,
-    maxAlpha: 0.68
+    minAlpha: 0.32,
+    maxAlpha: 0.78
   });
   storySnowEngine = createSnowEngine(elements.storySnow, {
     minCount: 68,
