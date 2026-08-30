@@ -24,6 +24,8 @@
     assistantSprite: root.querySelector("[data-assistant-sprite]"),
     soraNyan: root.querySelector("[data-sora-nyan]"),
     heroSprite: root.querySelector("[data-hero-sprite]"),
+    pageSnow: root.querySelector("[data-snow-page]"),
+    storySnow: root.querySelector("[data-snow-story]"),
     story: root.querySelector("[data-story]"),
     storyOpen: root.querySelectorAll("[data-story-open]"),
     storyClose: root.querySelector("[data-story-close]"),
@@ -82,6 +84,109 @@
     currentPositionX: 0,
     currentPositionY: 0
   };
+
+  var pageSnowEngine;
+  var storySnowEngine;
+
+  function createSnowEngine(canvas, options) {
+    if (!canvas || !canvas.getContext) return null;
+    var context = canvas.getContext("2d");
+    if (!context) return null;
+    var particles = [];
+    var frame = 0;
+    var running = false;
+    var lastTime = 0;
+    var width = 0;
+    var height = 0;
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function makeParticle(randomY) {
+      var depth = 0.32 + Math.random() * 0.68;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12,
+        radius: options.minRadius + Math.random() * (options.maxRadius - options.minRadius) * depth,
+        speed: (options.minSpeed + Math.random() * (options.maxSpeed - options.minSpeed)) * depth,
+        drift: (Math.random() - 0.42) * options.wind,
+        phase: Math.random() * Math.PI * 2,
+        twirl: 0.0007 + Math.random() * 0.0012,
+        alpha: options.minAlpha + Math.random() * (options.maxAlpha - options.minAlpha) * depth
+      };
+    }
+
+    function particleCount() {
+      var mobileFactor = width < 760 ? 0.66 : 1;
+      return Math.max(options.minCount, Math.min(options.maxCount, Math.round((width * height / options.areaPerParticle) * mobileFactor)));
+    }
+
+    function draw() {
+      context.clearRect(0, 0, width, height);
+      particles.forEach(function (particle) {
+        context.beginPath();
+        context.fillStyle = "rgba(239, 250, 255, " + particle.alpha.toFixed(3) + ")";
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fill();
+      });
+    }
+
+    function resize() {
+      width = Math.max(1, canvas.clientWidth || window.innerWidth);
+      height = Math.max(1, canvas.clientHeight || window.innerHeight);
+      var pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      var target = particleCount();
+      while (particles.length < target) particles.push(makeParticle(true));
+      if (particles.length > target) particles.length = target;
+      draw();
+    }
+
+    function tick(time) {
+      if (!running) return;
+      var delta = lastTime ? Math.min(34, time - lastTime) : 16;
+      lastTime = time;
+      particles.forEach(function (particle) {
+        particle.phase += delta * particle.twirl;
+        particle.x += (particle.drift + Math.sin(particle.phase) * options.sway) * delta / 16;
+        particle.y += particle.speed * delta / 16;
+        if (particle.y > height + 14 || particle.x < -24 || particle.x > width + 24) {
+          var replacement = makeParticle(false);
+          particle.x = replacement.x;
+          particle.y = replacement.y;
+          particle.radius = replacement.radius;
+          particle.speed = replacement.speed;
+          particle.drift = replacement.drift;
+          particle.phase = replacement.phase;
+          particle.twirl = replacement.twirl;
+          particle.alpha = replacement.alpha;
+        }
+      });
+      draw();
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (running || document.hidden) return;
+      if (reducedMotion.matches) {
+        draw();
+        return;
+      }
+      running = true;
+      lastTime = 0;
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    function stop() {
+      running = false;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    resize();
+    return { start: start, stop: stop, resize: resize };
+  }
 
   function assetUrl(path) {
     var base = document.querySelector('meta[name="baseurl"]');
@@ -544,6 +649,11 @@
     if (state.assistantOpen) setAssistant(false);
     if (elements.storyCharacter) elements.storyCharacter.classList.add("is-preparing");
     state.storyOpen = true;
+    if (pageSnowEngine) pageSnowEngine.stop();
+    if (storySnowEngine) {
+      storySnowEngine.resize();
+      storySnowEngine.start();
+    }
     document.body.classList.add("sora-story-open");
     elements.story.setAttribute("aria-hidden", "false");
     setStoryTopic(data.topics[0].id, true);
@@ -556,6 +666,8 @@
 
   function closeStory() {
     state.storyOpen = false;
+    if (storySnowEngine) storySnowEngine.stop();
+    if (pageSnowEngine) pageSnowEngine.start();
     state.auto = false;
     elements.storyAuto.setAttribute("aria-pressed", "false");
     clearPlayback();
@@ -664,6 +776,19 @@
     }
   });
 
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (pageSnowEngine) pageSnowEngine.stop();
+      if (storySnowEngine) storySnowEngine.stop();
+      return;
+    }
+    if (state.storyOpen) {
+      if (storySnowEngine) storySnowEngine.start();
+    } else if (pageSnowEngine) {
+      pageSnowEngine.start();
+    }
+  });
+
   renderAssistantQuestions();
   setDialogue("assistant", data.assistantGreeting || data.intro);
   setStoryTopic(data.topics[0].id);
@@ -673,5 +798,32 @@
       document.body.classList.toggle("hero-past", !entries[0].isIntersecting);
     }, { threshold: 0.14 }).observe(elements.hero);
   }
+  pageSnowEngine = createSnowEngine(elements.pageSnow, {
+    minCount: 36,
+    maxCount: 90,
+    areaPerParticle: 18000,
+    minRadius: 0.65,
+    maxRadius: 2.1,
+    minSpeed: 0.28,
+    maxSpeed: 0.82,
+    wind: 0.18,
+    sway: 0.1,
+    minAlpha: 0.24,
+    maxAlpha: 0.68
+  });
+  storySnowEngine = createSnowEngine(elements.storySnow, {
+    minCount: 68,
+    maxCount: 180,
+    areaPerParticle: 9000,
+    minRadius: 0.8,
+    maxRadius: 3.5,
+    minSpeed: 0.48,
+    maxSpeed: 1.5,
+    wind: 0.3,
+    sway: 0.16,
+    minAlpha: 0.36,
+    maxAlpha: 0.9
+  });
+  if (pageSnowEngine) pageSnowEngine.start();
   updateMuteButton();
 }());

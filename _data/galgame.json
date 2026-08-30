@@ -6,7 +6,7 @@
     "expressionBase": "/assets/galgame/character/library/legacy/",
     "expressionExtension": ".webp",
     "libraryBase": "/assets/galgame/character/library/",
-    "assetVersion": "20260823-fluid-motion-32",
+    "assetVersion": "20260831-snowfall-33",
     "nonBlinkingExpressions": [
       "calm",
       "pout"
