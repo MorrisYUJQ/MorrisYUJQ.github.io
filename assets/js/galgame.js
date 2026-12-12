@@ -38,7 +38,6 @@
     storyQuestions: root.querySelector("[data-story-questions]"),
     storyChapterNumber: root.querySelector("[data-story-chapter-number]"),
     storyChapterTitle: root.querySelector("[data-story-chapter-title]"),
-    storyProgress: root.querySelector("[data-story-progress]"),
     storyTopics: root.querySelectorAll("[data-story-topic]"),
     storyAdvance: root.querySelector("[data-story-advance]"),
     storyBack: root.querySelector("[data-story-back]"),
@@ -63,19 +62,19 @@
     activeSurface: "assistant",
     activeCue: -1,
     estimatedDuration: 1,
-    startedAt: 0,
-    frame: 0,
+    playbackToken: 0,
+    cueTimer: 0,
     autoTimer: 0,
     typingTimer: 0,
     storySpriteIndex: 0,
-    storySpriteReady: Promise.resolve(false),
+    storySpriteKey: "",
+    storyBlendTimer: 0,
     spriteToken: 0,
     blinkToken: 0,
     blinkTimer: 0,
     blinkFrameTimers: [],
-    preloaded: {},
-    presentationPreloaded: {},
-    blinkReady: false,
+    imageLoads: new Map(),
+    pageBlinkEnabled: false,
     dockCatActive: false,
     dockCatTimer: 0,
     currentExpression: "neutral",
@@ -94,24 +93,23 @@
     if (!context) return null;
     var particles = [];
     var frame = 0;
-    var running = false;
+    var active = false;
     var lastTime = 0;
     var width = 0;
     var height = 0;
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    function makeParticle(randomY) {
+    function resetParticle(particle, randomY) {
       var depth = 0.32 + Math.random() * 0.68;
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : -12,
-        radius: options.minRadius + Math.random() * (options.maxRadius - options.minRadius) * depth,
-        speed: (options.minSpeed + Math.random() * (options.maxSpeed - options.minSpeed)) * depth,
-        drift: (Math.random() - 0.42) * options.wind,
-        phase: Math.random() * Math.PI * 2,
-        twirl: 0.0007 + Math.random() * 0.0012,
-        alpha: options.minAlpha + Math.random() * (options.maxAlpha - options.minAlpha) * depth
-      };
+      particle.x = Math.random() * width;
+      particle.y = randomY ? Math.random() * height : -12;
+      particle.radius = options.minRadius + Math.random() * (options.maxRadius - options.minRadius) * depth;
+      particle.speed = (options.minSpeed + Math.random() * (options.maxSpeed - options.minSpeed)) * depth;
+      particle.drift = (Math.random() - 0.42) * options.wind;
+      particle.phase = Math.random() * Math.PI * 2;
+      particle.twirl = 0.0007 + Math.random() * 0.0012;
+      particle.alpha = options.minAlpha + Math.random() * (options.maxAlpha - options.minAlpha) * depth;
+      return particle;
     }
 
     function particleCount() {
@@ -121,71 +119,67 @@
 
     function draw() {
       context.clearRect(0, 0, width, height);
+      context.fillStyle = "#effaff";
       particles.forEach(function (particle) {
         context.beginPath();
-        context.fillStyle = "rgba(239, 250, 255, " + particle.alpha.toFixed(3) + ")";
+        context.globalAlpha = particle.alpha;
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
       });
     }
 
     function resize() {
+      if (!active) return;
       width = Math.max(1, canvas.clientWidth || window.innerWidth);
       height = Math.max(1, canvas.clientHeight || window.innerHeight);
-      var pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      var pixelRatio = Math.min(window.devicePixelRatio || 1, 1, Math.sqrt(1250000 / (width * height)));
+      var bufferWidth = Math.max(1, Math.floor(width * pixelRatio));
+      var bufferHeight = Math.max(1, Math.floor(height * pixelRatio));
+      if (canvas.width !== bufferWidth) canvas.width = bufferWidth;
+      if (canvas.height !== bufferHeight) canvas.height = bufferHeight;
+      context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
       var target = particleCount();
-      while (particles.length < target) particles.push(makeParticle(true));
+      while (particles.length < target) particles.push(resetParticle({}, true));
       if (particles.length > target) particles.length = target;
       draw();
     }
 
     function tick(time) {
-      if (!running) return;
-      var delta = lastTime ? Math.min(34, time - lastTime) : 16;
+      if (!active) return;
+      frame = window.requestAnimationFrame(tick);
+      if (lastTime && time - lastTime < 30) return;
+      var delta = lastTime ? Math.min(50, time - lastTime) : 16;
       lastTime = time;
       particles.forEach(function (particle) {
         particle.phase += delta * particle.twirl;
         particle.x += (particle.drift + Math.sin(particle.phase) * options.sway) * delta / 16;
         particle.y += particle.speed * delta / 16;
         if (particle.y > height + 14 || particle.x < -24 || particle.x > width + 24) {
-          var replacement = makeParticle(false);
-          particle.x = replacement.x;
-          particle.y = replacement.y;
-          particle.radius = replacement.radius;
-          particle.speed = replacement.speed;
-          particle.drift = replacement.drift;
-          particle.phase = replacement.phase;
-          particle.twirl = replacement.twirl;
-          particle.alpha = replacement.alpha;
+          resetParticle(particle, false);
         }
       });
       draw();
-      frame = window.requestAnimationFrame(tick);
     }
 
     function start() {
-      if (running || document.hidden) return;
-      if (reducedMotion.matches) {
-        draw();
-        return;
-      }
-      running = true;
+      if (active || document.hidden) return;
+      active = true;
+      resize();
       lastTime = 0;
-      frame = window.requestAnimationFrame(tick);
+      if (!reducedMotion.matches) frame = window.requestAnimationFrame(tick);
     }
 
     function stop() {
-      running = false;
+      if (!active) return;
+      active = false;
       window.cancelAnimationFrame(frame);
       frame = 0;
+      canvas.width = 0;
+      canvas.height = 0;
     }
 
     window.addEventListener("resize", resize, { passive: true });
-    resize();
-    return { start: start, stop: stop, resize: resize };
+    return { start: start, stop: stop };
   }
 
   function assetUrl(path) {
@@ -194,6 +188,7 @@
   }
 
   function expressionPath(expression, blinkFrame) {
+    if (expression === "neutral" && data.character.neutralExpression) expression = data.character.neutralExpression;
     var suffix = blinkFrame ? "-blink-" + blinkFrame : "";
     var version = data.character.assetVersion ? "?v=" + encodeURIComponent(data.character.assetVersion) : "";
     return assetUrl(data.character.expressionBase + expression + suffix + (data.character.expressionExtension || ".png")) + version;
@@ -212,33 +207,6 @@
     return (data.character.poses || []).find(function (item) { return item.id === id; });
   }
 
-  function preloadExpression(expression) {
-    return Promise.all(["", "half", "closed"].map(function (frame) {
-      var key = expression + ":" + frame;
-      if (state.preloaded[key]) return state.preloaded[key].ready;
-      var image = new Image();
-      var ready = new Promise(function (resolve) {
-        image.onload = function () {
-          if (typeof image.decode === "function") {
-            image.decode().catch(function () {}).then(resolve);
-          } else {
-            resolve();
-          }
-        };
-        image.onerror = resolve;
-      });
-      state.preloaded[key] = { image: image, ready: ready };
-      image.src = expressionPath(expression, frame);
-      return ready;
-    }));
-  }
-
-  function preloadExpressions() {
-    return preloadExpression("neutral").then(function () {
-      state.blinkReady = true;
-    });
-  }
-
   function restartStoryMotion(motion) {
     if (!elements.storyCharacter) return;
     elements.storyCharacter.removeAttribute("data-motion");
@@ -246,19 +214,23 @@
     elements.storyCharacter.dataset.motion = motion || "still";
   }
 
-  function preloadPresentationAsset(path) {
-    if (!path) return Promise.resolve("");
-    if (state.presentationPreloaded[path]) return state.presentationPreloaded[path];
-    state.presentationPreloaded[path] = new Promise(function (resolve) {
+  function decodeImage(path, priority) {
+    if (state.imageLoads.has(path)) return state.imageLoads.get(path);
+    var pending = new Promise(function (resolve) {
       var image = new Image();
+      image.fetchPriority = priority;
       image.onload = function () {
-        if (typeof image.decode === "function") image.decode().catch(function () {}).then(function () { resolve(path); });
-        else resolve(path);
+        if (typeof image.decode === "function") image.decode().then(function () { resolve(image); }, function () { resolve(null); });
+        else resolve(image);
       };
-      image.onerror = function () { resolve(""); };
+      image.onerror = function () { resolve(null); };
       image.src = path;
+    }).then(function (image) {
+      state.imageLoads.delete(path);
+      return image;
     });
-    return state.presentationPreloaded[path];
+    state.imageLoads.set(path, pending);
+    return pending;
   }
 
   function presentationPaths(expression, blinkFrame) {
@@ -271,26 +243,13 @@
     };
   }
 
-  function prepareStorySet(set, paths) {
-    ["face", "hair"].forEach(function (layer) {
-      if (paths[layer]) return;
+  function writeStoryLayers(set, paths) {
+    ["body", "face", "hair"].forEach(function (layer) {
       var node = set.querySelector('[data-story-layer="' + layer + '"]');
-      node.hidden = true;
-      node.removeAttribute("src");
-    });
-    return Promise.all([
-      preloadPresentationAsset(paths.body),
-      preloadPresentationAsset(paths.face),
-      preloadPresentationAsset(paths.hair)
-    ]).then(function (loaded) {
-      if (!loaded[0]) return false;
-      ["body", "face", "hair"].forEach(function (layer, index) {
-        var node = set.querySelector('[data-story-layer="' + layer + '"]');
-        node.hidden = !loaded[index];
-        if (loaded[index] && node.getAttribute("src") !== loaded[index]) node.src = loaded[index];
-        if (!loaded[index]) node.removeAttribute("src");
-      });
-      return true;
+      var path = paths[layer];
+      node.hidden = !path;
+      if (!path) node.removeAttribute("src");
+      else if (node.getAttribute("src") !== path) node.src = path;
     });
   }
 
@@ -298,67 +257,61 @@
     if (elements.storyBlinkOverlay) elements.storyBlinkOverlay.classList.remove("is-visible");
   }
 
-  function displayStoryBlinkOverlay(expression, blinkFrame) {
-    if (!elements.storyBlinkOverlay) return;
-    if (!(poseItem(state.currentPose) || {}).faceGroup) return;
-    var blinkToken = state.blinkToken;
-    prepareStorySet(elements.storyBlinkOverlay, presentationPaths(expression, blinkFrame)).then(function (ready) {
-      if (!ready || blinkToken !== state.blinkToken) return;
-      elements.storyBlinkOverlay.classList.add("is-visible");
-    });
-  }
-
-  function displayStorySprite(expression) {
-    if (!elements.storySpriteSets.length) return Promise.resolve(false);
-    clearStoryBlinkOverlay();
+  function displayStorySprite(expression, motion) {
+    if (!elements.storySpriteSets.length) return;
+    var paths = presentationPaths(expression, "");
+    var key = [paths.body, paths.face, paths.hair].join("|");
+    var token = ++state.spriteToken;
+    if (key === state.storySpriteKey) {
+      elements.storyCharacter.classList.remove("is-preparing");
+      restartStoryMotion(motion);
+      scheduleNextBlink();
+      return;
+    }
+    var current = elements.storySpriteSets[state.storySpriteIndex];
     var nextIndex = state.storySpriteIndex === 0 ? 1 : 0;
     var next = elements.storySpriteSets[nextIndex];
-    var token = ++state.spriteToken;
-    state.storySpriteReady = prepareStorySet(next, presentationPaths(expression, "")).then(function (ready) {
-      if (!ready || token !== state.spriteToken) return false;
-      return new Promise(function (resolve) {
-        window.requestAnimationFrame(function () {
-          if (token !== state.spriteToken) {
-            resolve(false);
-            return;
-          }
-          next.classList.add("is-incoming");
-          next.classList.remove("is-active");
-          void next.offsetWidth;
-          window.requestAnimationFrame(function () {
-            if (token !== state.spriteToken) {
-              resolve(false);
-              return;
-            }
-            next.classList.add("is-active");
-            state.storySpriteIndex = nextIndex;
-            window.setTimeout(function () {
-              if (token !== state.spriteToken) {
-                resolve(false);
-                return;
-              }
-              elements.storySpriteSets.forEach(function (set, index) {
-                set.classList.remove("is-incoming");
-                if (index !== state.storySpriteIndex) set.classList.remove("is-active");
-              });
-              resolve(true);
-            }, 128);
-          });
-        });
+    var currentLayers = Array.from(current.querySelectorAll("img"));
+    var needed = [paths.body, paths.face, paths.hair].filter(function (path) {
+      if (!path) return false;
+      return !currentLayers.some(function (image) {
+        return image.getAttribute("src") === path && image.complete && image.naturalWidth;
       });
     });
-    return state.storySpriteReady;
+    Promise.all(needed.map(function (path) { return decodeImage(path, "auto"); })).then(function (images) {
+      if (!state.storyOpen || token !== state.spriteToken) return;
+      if (images.some(function (image) { return !image; })) {
+        elements.storyCharacter.classList.remove("is-preparing");
+        return;
+      }
+      window.clearTimeout(state.storyBlendTimer);
+      current.classList.remove("is-incoming");
+      next.classList.remove("is-incoming", "is-active");
+      writeStoryLayers(next, paths);
+      if (state.storySpriteKey) {
+        next.classList.add("is-incoming");
+        void next.offsetWidth;
+      }
+      next.classList.add("is-active");
+      state.storySpriteIndex = nextIndex;
+      state.storySpriteKey = key;
+      elements.storyCharacter.classList.remove("is-preparing");
+      restartStoryMotion(motion);
+      scheduleNextBlink();
+      state.storyBlendTimer = window.setTimeout(function () {
+        current.classList.remove("is-active");
+        next.classList.remove("is-incoming");
+        writeStoryLayers(current, {});
+      }, 128);
+    });
   }
 
-  function displayExpressionFrame(expression, blinkFrame) {
+  function updatePageSprite(expression, blinkFrame) {
+    var heroPast = document.body.classList.contains("hero-past");
+    var image = heroPast ? elements.assistantSprite : elements.heroSprite;
+    if (!image || (heroPast && state.dockCatActive)) return;
     var path = expressionPath(expression, blinkFrame);
-    if (elements.heroSprite) elements.heroSprite.src = path;
-    if (elements.assistantSprite && !state.dockCatActive) elements.assistantSprite.src = path;
-    if (blinkFrame) {
-      displayStoryBlinkOverlay(expression, blinkFrame);
-    } else {
-      displayStorySprite(expression);
-    }
+    if (image.getAttribute("src") !== path) image.src = path;
   }
 
   function cancelBlinkFrames() {
@@ -368,6 +321,7 @@
     state.blinkFrameTimers.forEach(window.clearTimeout);
     state.blinkFrameTimers = [];
     clearStoryBlinkOverlay();
+    if (elements.storyBlinkOverlay) writeStoryLayers(elements.storyBlinkOverlay, {});
   }
 
   function setDockCat(active) {
@@ -390,39 +344,60 @@
   }
 
   function scheduleNextBlink() {
-    if (!state.blinkReady || state.blinkTimer || !expressionCanBlink(state.currentExpression) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (document.hidden || state.blinkTimer || !expressionCanBlink(state.currentExpression) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (state.storyOpen ? !presentationPaths(state.currentExpression, "").face : !state.pageBlinkEnabled) return;
     var testing = new URLSearchParams(window.location.search).has("blink-test");
     state.blinkTimer = window.setTimeout(runBlink, testing ? 700 : 7000 + Math.random() * 5000);
   }
 
   function runBlink() {
     state.blinkTimer = 0;
-    if (!expressionCanBlink(state.currentExpression)) {
-      clearStoryBlinkOverlay();
-      return;
-    }
+    if (document.hidden || !expressionCanBlink(state.currentExpression)) return;
     var token = ++state.blinkToken;
     var expression = state.currentExpression;
-    var half = state.preloaded[expression + ":half"];
-    var closed = state.preloaded[expression + ":closed"];
-    if (!half || !closed || !half.image.complete || !half.image.naturalWidth || !closed.image.complete || !closed.image.naturalWidth) {
-      scheduleNextBlink();
-      return;
+    var story = state.storyOpen;
+    var storyPaths = story ? presentationPaths(expression, "") : null;
+    if (story) {
+      var activeSet = elements.storySpriteSets[state.storySpriteIndex];
+      var activeFace = activeSet.querySelector('[data-story-layer="face"]');
+      if (!storyPaths.face || activeFace.getAttribute("src") !== storyPaths.face) return;
     }
+    var paths = ["half", "closed"].map(function (frame) {
+      return story ? presentationPaths(expression, frame).face : expressionPath(expression, frame);
+    });
     var testing = new URLSearchParams(window.location.search).has("blink-test");
     var frames = testing
       ? [{ at: 0, name: "half" }, { at: 140, name: "closed" }, { at: 360, name: "half" }, { at: 500, name: "" }]
       : [{ at: 0, name: "half" }, { at: 55, name: "closed" }, { at: 120, name: "half" }, { at: 180, name: "" }];
 
-    state.blinkFrameTimers = frames.map(function (frame) {
-      return window.setTimeout(function () {
-        if (token !== state.blinkToken || expression !== state.currentExpression) return;
-        displayExpressionFrame(expression, frame.name);
-        if (!frame.name) {
-          state.blinkFrameTimers = [];
-          scheduleNextBlink();
-        }
-      }, frame.at);
+    Promise.all(paths.map(function (path) { return decodeImage(path, "low"); })).then(function (images) {
+      if (token !== state.blinkToken || document.hidden) return;
+      if (images.some(function (image) { return !image; })) {
+        scheduleNextBlink();
+        return;
+      }
+      state.blinkFrameTimers = frames.map(function (frame) {
+        return window.setTimeout(function () {
+          if (token !== state.blinkToken) return;
+          if (story && frame.name) {
+            writeStoryLayers(elements.storyBlinkOverlay, {
+              body: storyPaths.body,
+              hair: storyPaths.hair,
+              face: images[frame.name === "half" ? 0 : 1].getAttribute("src")
+            });
+            elements.storyBlinkOverlay.classList.add("is-visible");
+          } else if (story) {
+            clearStoryBlinkOverlay();
+            writeStoryLayers(elements.storyBlinkOverlay, {});
+          } else {
+            updatePageSprite(expression, frame.name);
+          }
+          if (!frame.name) {
+            state.blinkFrameTimers = [];
+            scheduleNextBlink();
+          }
+        }, frame.at);
+      });
     });
   }
 
@@ -438,30 +413,31 @@
     }
     state.currentPositionX = positionX == null ? state.currentPositionX : Number(positionX);
     state.currentPositionY = positionY == null ? state.currentPositionY : Number(positionY);
-    if (elements.storyCharacter) {
+    if (state.storyOpen && elements.storyCharacter) {
       elements.storyCharacter.style.setProperty("--story-character-x", state.currentPositionX + "vw");
       elements.storyCharacter.style.setProperty("--story-character-y", -state.currentPositionY + "vh");
     }
-    preloadExpression(expression);
-    restartStoryMotion(motion);
-    var storyReady = displayExpressionFrame(expression, "");
-    if (expressionCanBlink(expression)) scheduleNextBlink();
-    return storyReady;
+    if (state.storyOpen) {
+      displayStorySprite(expression, motion);
+    } else {
+      updatePageSprite(expression, "");
+      scheduleNextBlink();
+    }
   }
 
   function clearPlayback() {
-    window.cancelAnimationFrame(state.frame);
+    state.playbackToken += 1;
+    window.clearTimeout(state.cueTimer);
+    state.cueTimer = 0;
     window.clearTimeout(state.autoTimer);
     window.clearInterval(state.typingTimer);
-    if (elements.audio) {
+    if (elements.audio && elements.audio.hasAttribute("src")) {
       elements.audio.pause();
       elements.audio.removeAttribute("src");
       elements.audio.load();
     }
     state.activeLine = null;
     state.activeCue = -1;
-    state.frame = 0;
-    if (elements.storyProgress) elements.storyProgress.style.width = "0%";
   }
 
   function typeSubtitle(target, text) {
@@ -491,17 +467,13 @@
     }
   }
 
-  function updateTimeline(seconds, duration) {
+  function updateTimeline(seconds) {
     if (!state.activeLine) return;
     var cues = state.activeLine.cues || [];
     for (var index = state.activeCue + 1; index < cues.length; index += 1) {
       if (seconds < cues[index].at) break;
       state.activeCue = index;
       setExpression(cues[index].expression, cues[index].motion, cues[index].pose, cues[index].outfit, cues[index].positionX, cues[index].positionY);
-    }
-    if (state.activeSurface === "story" && elements.storyProgress) {
-      var safeDuration = Math.max(duration || state.estimatedDuration, 0.1);
-      elements.storyProgress.style.width = Math.min(100, (seconds / safeDuration) * 100) + "%";
     }
   }
 
@@ -514,32 +486,36 @@
       var finalCue = cues[cues.length - 1];
       setExpression(finalCue.expression, "still", finalCue.pose, finalCue.outfit, finalCue.positionX, finalCue.positionY);
     }
-    if (surface === "story" && elements.storyProgress) elements.storyProgress.style.width = "100%";
     state.activeLine = null;
-    window.cancelAnimationFrame(state.frame);
-    state.frame = 0;
+    window.clearTimeout(state.cueTimer);
+    state.cueTimer = 0;
     if (state.auto && state.storyOpen && surface === "story") {
       state.autoTimer = window.setTimeout(advanceStory, 1200);
     }
   }
 
-  function runFallbackTimeline() {
-    state.startedAt = performance.now();
-    function tick(now) {
-      if (!state.activeLine) return;
-      var seconds = (now - state.startedAt) / 1000;
-      updateTimeline(seconds, state.estimatedDuration);
+  // Muted/failed audio only needs a wake-up at the next cue or end of line.
+  function runFallbackTimeline(token) {
+    if (token !== state.playbackToken || !state.activeLine || state.cueTimer) return;
+    var start = performance.now() - (elements.audio ? elements.audio.currentTime * 1000 : 0);
+    function tick() {
+      if (token !== state.playbackToken || !state.activeLine) return;
+      var seconds = (performance.now() - start) / 1000;
+      updateTimeline(seconds);
       if (seconds >= state.estimatedDuration) {
         finishLine();
         return;
       }
-      state.frame = window.requestAnimationFrame(tick);
+      var next = (state.activeLine.cues || [])[state.activeCue + 1];
+      var until = next ? next.at : state.estimatedDuration;
+      state.cueTimer = window.setTimeout(tick, Math.max(1, Math.ceil((until - seconds) * 1000)));
     }
-    state.frame = window.requestAnimationFrame(tick);
+    tick();
   }
 
   function playLine(line, surface) {
     clearPlayback();
+    var token = state.playbackToken;
     state.activeLine = line;
     state.activeSurface = surface;
     state.activeCue = -1;
@@ -551,16 +527,16 @@
     var cues = line.cues || [];
     var lastCueTime = cues.length ? cues[cues.length - 1].at : 0;
     state.estimatedDuration = Math.max(lastCueTime + 1.7, line.ja.length * 0.085, 3.8);
-    updateTimeline(0, state.estimatedDuration);
+    updateTimeline(0);
 
     if (!state.muted && data.audioReady && line.audio && elements.audio) {
       var voiceVersion = data.character.assetVersion ? "?v=" + encodeURIComponent(data.character.assetVersion) : "";
       elements.audio.src = assetUrl("/assets/galgame/audio/" + line.audio) + voiceVersion;
       var promise = elements.audio.play();
-      if (promise && typeof promise.catch === "function") promise.catch(runFallbackTimeline);
+      if (promise && typeof promise.catch === "function") promise.catch(function () { runFallbackTimeline(token); });
       return;
     }
-    runFallbackTimeline();
+    runFallbackTimeline(token);
   }
 
   function renderAssistantQuestions() {
@@ -596,8 +572,9 @@
     elements.assistantToggle.setAttribute("aria-expanded", String(open));
     elements.assistantToggle.setAttribute("aria-label", open ? "Close Sora assistant" : "Open Sora assistant");
     if (open) {
+      if (!elements.assistantQuestions.childElementCount) renderAssistantQuestions();
       playLine(data.assistantGreeting || data.intro, "assistant");
-      window.setTimeout(function () { elements.assistantClose.focus(); }, 190);
+      window.setTimeout(function () { if (state.assistantOpen) elements.assistantClose.focus(); }, 190);
     } else if (state.activeSurface === "assistant") {
       clearPlayback();
       setExpression("neutral", "breathe");
@@ -642,30 +619,32 @@
       button.classList.toggle("is-active", button.dataset.storyTopic === topic.id);
     });
     renderStoryQuestions(topic);
-    if (!preserveCharacter) setExpression("neutral", "still");
+    // The public site contains only the configured faces for each angle.
+    // Return to the intro outfit instead of asking for a missing profile face.
+    if (!preserveCharacter) {
+      var intro = data.intro.cues[0];
+      setExpression(intro.expression, "still", intro.pose, intro.outfit, intro.positionX, intro.positionY);
+    }
   }
 
   function openStory() {
+    if (state.storyOpen) return;
     if (state.assistantOpen) setAssistant(false);
     if (elements.storyCharacter) elements.storyCharacter.classList.add("is-preparing");
     state.storyOpen = true;
     if (pageSnowEngine) pageSnowEngine.stop();
-    if (storySnowEngine) {
-      storySnowEngine.resize();
-      storySnowEngine.start();
-    }
     document.body.classList.add("sora-story-open");
+    elements.story.classList.add("has-scene");
     elements.story.setAttribute("aria-hidden", "false");
+    if (storySnowEngine) storySnowEngine.start();
     setStoryTopic(data.topics[0].id, true);
     playLine(data.intro, "story");
-    Promise.resolve(state.storySpriteReady).then(function () {
-      if (state.storyOpen && elements.storyCharacter) elements.storyCharacter.classList.remove("is-preparing");
-    });
-    window.setTimeout(function () { elements.storyClose.focus(); }, 280);
+    window.setTimeout(function () { if (state.storyOpen) elements.storyClose.focus(); }, 280);
   }
 
   function closeStory() {
     state.storyOpen = false;
+    var closingToken = ++state.spriteToken;
     if (storySnowEngine) storySnowEngine.stop();
     if (pageSnowEngine) pageSnowEngine.start();
     state.auto = false;
@@ -675,6 +654,16 @@
     elements.story.setAttribute("aria-hidden", "true");
     if (elements.storyCharacter) elements.storyCharacter.classList.remove("is-preparing");
     setExpression("neutral", "breathe");
+    window.setTimeout(function () {
+      if (state.storyOpen || closingToken !== state.spriteToken) return;
+      window.clearTimeout(state.storyBlendTimer);
+      state.storySpriteKey = "";
+      elements.story.classList.remove("has-scene");
+      elements.storySpriteSets.forEach(function (set) {
+        set.classList.remove("is-active", "is-incoming");
+        writeStoryLayers(set, {});
+      });
+    }, 280);
     if (elements.storyOpen.length) elements.storyOpen[0].focus();
   }
 
@@ -691,7 +680,7 @@
       return;
     }
     var nextTopicIndex = (state.topicIndex + 1) % data.topics.length;
-    setStoryTopic(data.topics[nextTopicIndex].id);
+    setStoryTopic(data.topics[nextTopicIndex].id, true);
     chooseStoryQuestion(0);
   }
 
@@ -709,11 +698,11 @@
 
   if (elements.audio) {
     elements.audio.addEventListener("timeupdate", function () {
-      if (state.activeLine) updateTimeline(elements.audio.currentTime, elements.audio.duration || state.estimatedDuration);
+      if (state.activeLine && !state.cueTimer) updateTimeline(elements.audio.currentTime);
     });
     elements.audio.addEventListener("ended", finishLine);
     elements.audio.addEventListener("error", function () {
-      if (state.activeLine && !state.frame) runFallbackTimeline();
+      if (elements.audio.error) runFallbackTimeline(state.playbackToken);
     });
   }
 
@@ -780,6 +769,7 @@
     if (document.hidden) {
       if (pageSnowEngine) pageSnowEngine.stop();
       if (storySnowEngine) storySnowEngine.stop();
+      cancelBlinkFrames();
       return;
     }
     if (state.storyOpen) {
@@ -787,15 +777,24 @@
     } else if (pageSnowEngine) {
       pageSnowEngine.start();
     }
+    if (!state.storyOpen) updatePageSprite(state.currentExpression, "");
+    scheduleNextBlink();
   });
 
-  renderAssistantQuestions();
-  setDialogue("assistant", data.assistantGreeting || data.intro);
-  setStoryTopic(data.topics[0].id);
-  preloadExpressions().then(scheduleNextBlink);
+  function enablePageBlink() {
+    state.pageBlinkEnabled = true;
+    scheduleNextBlink();
+  }
+  if (document.readyState === "complete") enablePageBlink();
+  else window.addEventListener("load", enablePageBlink, { once: true });
   if (elements.hero && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       document.body.classList.toggle("hero-past", !entries[0].isIntersecting);
+      if (!state.storyOpen) {
+        cancelBlinkFrames();
+        updatePageSprite(state.currentExpression, "");
+        scheduleNextBlink();
+      }
     }, { threshold: 0.14 }).observe(elements.hero);
   }
   pageSnowEngine = createSnowEngine(elements.pageSnow, {

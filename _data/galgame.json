@@ -6,7 +6,8 @@
     "expressionBase": "/assets/galgame/character/library/legacy/",
     "expressionExtension": ".webp",
     "libraryBase": "/assets/galgame/character/library/",
-    "assetVersion": "20260831-snowfall-34",
+    "assetVersion": "20261213-profile",
+    "neutralExpression": "neutral-home",
     "nonBlinkingExpressions": [
       "calm",
       "pout"

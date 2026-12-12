@@ -9,7 +9,7 @@
     <a class="galgame-skip-link" href="#profile-content">Skip to profile</a>
 
     <div class="portfolio-shell" data-galgame-root>
-      <canvas class="galgame-snow galgame-snow-page" data-snow-page aria-hidden="true"></canvas>
+      <canvas class="galgame-snow galgame-snow-page" data-snow-page width="0" height="0" aria-hidden="true"></canvas>
 
       <header class="portfolio-header">
         <a class="portfolio-brand" href="#top" aria-label="Morris Yu homepage">
@@ -38,34 +38,27 @@
       <main id="top">
         <section class="portfolio-hero" aria-labelledby="hero-title">
           <div class="portfolio-hero-copy">
-            <p class="portfolio-kicker">PhD Researcher · Hong Kong</p>
-            <h1 id="hero-title">Human insight.<br><span>Intelligent systems.</span></h1>
+            <p class="portfolio-kicker">PhD student in Computing · The Hong Kong Polytechnic University</p>
+            <h1 id="hero-title">Jiaqian Yu <span>(Morris Yu)</span></h1>
+            <p class="portfolio-hero-focus">AI for social good</p>
             <p class="portfolio-lede">
-              I am Morris Yu, a PhD researcher at PolyU working across graph learning,
-              accessible AI, hospitality, and human–AI interaction for social good.
+              I study how AI can make information more accessible, support decisions in hospitality,
+              and help people connect. My work draws on graph learning and human–AI interaction.
             </p>
             <div class="portfolio-hero-actions">
-              <a class="portfolio-button portfolio-button-primary" href="#publications">Read my work</a>
+              <a class="portfolio-button portfolio-button-primary" href="#publications">View publications</a>
               <button class="portfolio-button portfolio-button-secondary" type="button" data-assistant-open>Ask Sora</button>
             </div>
-            <dl class="portfolio-facts" aria-label="Profile highlights">
-              <div><dt>Focus</dt><dd>Social Good</dd></div>
-              <div><dt>Degree</dt><dd>PhD</dd></div>
-              <div><dt>Perspective</dt><dd>Cross-domain</dd></div>
-            </dl>
           </div>
 
           <aside class="portfolio-sora-hero" aria-label="Sora, the interactive guide">
             <img data-hero-sprite
-                 src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
+                 src="{{ '/assets/galgame/character/library/legacy/neutral-home.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                  alt="Sora, the interactive profile guide"
-                 width="1680"
-                 height="1020">
-            <button class="portfolio-sora-invite" type="button" data-assistant-open>
-              <span>一ノ瀬 空 · Sora</span>
-              <strong>Ask me anything</strong>
-              <i aria-hidden="true">→</i>
-            </button>
+                 width="1120"
+                 height="680"
+                 fetchpriority="high"
+                 decoding="async">
           </aside>
         </section>
 
@@ -100,7 +93,6 @@
         <button class="sora-dock-character" type="button" data-sora-nyan aria-label="Play Sora's nyan">
           <span class="sora-dock-bubble">Need a guide?</span>
           <img data-assistant-sprite
-               src="{{ '/assets/galgame/character/sprites/neutral.png' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                alt=""
                width="1680"
                height="1020">
@@ -111,7 +103,7 @@
       <section class="sora-story" data-story aria-hidden="true" aria-label="Sora Story mode">
         <div class="sora-story-background" aria-hidden="true"></div>
         <div class="sora-story-vignette" aria-hidden="true"></div>
-        <canvas class="galgame-snow galgame-snow-story" data-snow-story aria-hidden="true"></canvas>
+        <canvas class="galgame-snow galgame-snow-story" data-snow-story width="0" height="0" aria-hidden="true"></canvas>
 
         <header class="sora-story-header">
           <div class="sora-story-brand">
@@ -133,32 +125,26 @@
 
         <div class="sora-story-character" data-story-character data-motion="enter" aria-hidden="true">
           <div class="sora-story-character-frame">
-            <div class="sora-story-sprite-set is-active" data-story-sprite-set="0">
+            <div class="sora-story-sprite-set" data-story-sprite-set="0">
               <img class="sora-story-layer sora-story-body"
                    data-story-layer="body"
-                   src="{{ '/assets/galgame/character/library/bodies/wave-casual.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
               <img class="sora-story-layer sora-story-face"
                    data-story-layer="face"
-                   src="{{ '/assets/galgame/character/library/faces/front/neutral.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
               <img class="sora-story-layer sora-story-hair"
                    data-story-layer="hair"
-                   src="{{ '/assets/galgame/character/library/hair/front.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
             </div>
             <div class="sora-story-sprite-set" data-story-sprite-set="1">
               <img class="sora-story-layer sora-story-body"
                    data-story-layer="body"
-                   src="{{ '/assets/galgame/character/library/bodies/wave-casual.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
               <img class="sora-story-layer sora-story-face"
                    data-story-layer="face"
-                   src="{{ '/assets/galgame/character/library/faces/front/neutral.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
               <img class="sora-story-layer sora-story-hair"
                    data-story-layer="hair"
-                   src="{{ '/assets/galgame/character/library/hair/front.webp' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
                    alt="" width="1680" height="1020">
             </div>
             <div class="sora-story-blink-overlay" data-story-blink-overlay aria-hidden="true">
@@ -197,7 +183,7 @@
       <audio data-voice preload="metadata"></audio>
       <audio data-nyan-voice
              src="{{ '/assets/galgame/audio/sora-nyan.ogg' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
-             preload="auto"></audio>
+             preload="none"></audio>
     </div>
 
     <noscript><p class="galgame-noscript">JavaScript is disabled. The complete profile remains available above.</p></noscript>

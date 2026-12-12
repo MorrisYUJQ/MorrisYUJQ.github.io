@@ -11,9 +11,29 @@
   --line: rgba(16, 27, 44, 0.13);
   --story-line: rgba(196, 229, 246, 0.26);
   --shadow: 0 24px 70px rgba(20, 31, 43, 0.14);
+  --street-scene: url("/assets/galgame/backgrounds/night-street.webp");
+  --plaza-scene: url("/assets/galgame/backgrounds/night-plaza.webp");
 }
 
-html { scroll-behavior: smooth; }
+/* Lossless slices of the same 1380 × 820 scenes, anchored at 56% and 50%.
+   At this aspect ratio cover already clips everything outside the slices. */
+@media (max-width: 900px) and (max-aspect-ratio: 9/10) {
+  :root {
+    --street-scene: url("/assets/galgame/backgrounds/night-street-portrait.webp");
+    --plaza-scene: url("/assets/galgame/backgrounds/night-plaza-portrait.webp");
+  }
+}
+
+html { scroll-behavior: smooth; font-size: 93.75%; -webkit-text-size-adjust: 100%; }
+button { margin: 0; cursor: pointer; }
+a { color: #224b8d; }
+nav a { text-decoration: none; }
+h1, h2, h3 { margin: 1em 0 0.5em; font-family: "Trebuchet MS", Helvetica, sans-serif; line-height: 1.2; }
+p { margin-bottom: 0.5em; }
+small { font-size: 1em; }
+blockquote { font-style: italic; }
+figcaption { margin-bottom: 0.5em; font-family: Georgia, Times, serif; }
+img { vertical-align: middle; }
 
 body.galgame-page {
   margin: 0;
@@ -21,6 +41,7 @@ body.galgame-page {
   background: var(--paper);
   color: var(--ink);
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
 }
 
 .galgame-page *,
@@ -133,31 +154,6 @@ body.galgame-page {
 .portfolio-story-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(236, 151, 143, 0.18); }
 .portfolio-menu-button { display: none; }
 
-.portfolio-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.75fr);
-  align-items: center;
-  width: min(1380px, calc(100% - 3rem));
-  min-height: calc(100svh - 76px);
-  margin: 0 auto;
-  padding: clamp(4rem, 8vw, 8rem) 0;
-  gap: clamp(3rem, 7vw, 7rem);
-}
-
-.portfolio-hero::before {
-  position: absolute;
-  z-index: -1;
-  top: 7%;
-  left: 47%;
-  width: min(46vw, 680px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(28, 111, 146, 0.12);
-  border-radius: 50%;
-  content: "";
-  background: radial-gradient(circle, rgba(139, 230, 244, 0.18), transparent 67%);
-}
-
 .portfolio-kicker,
 .profile-section-heading > p,
 .profile-contact > div > p:first-child {
@@ -169,27 +165,8 @@ body.galgame-page {
   text-transform: uppercase;
 }
 
-.portfolio-hero h1 {
-  max-width: 840px;
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(4rem, 7.4vw, 8.2rem);
-  font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: -0.065em;
-}
-
-.portfolio-hero h1 span { color: var(--blue); }
-
-.portfolio-lede {
-  max-width: 670px;
-  margin: 2.25rem 0 0;
-  color: var(--ink-soft);
-  font-size: clamp(1rem, 1.45vw, 1.24rem);
-  line-height: 1.75;
-}
-
-.portfolio-hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.3rem; }
+.portfolio-hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
+.portfolio-hero-actions .portfolio-button { font-size: 0.8rem; line-height: 1.25; }
 
 .portfolio-button {
   display: inline-flex;
@@ -212,11 +189,6 @@ body.galgame-page {
 .portfolio-button:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(16, 27, 44, 0.12); }
 .portfolio-button-primary { background: var(--ink); color: #fff; }
 .portfolio-button-secondary { background: transparent; color: var(--ink); }
-
-.portfolio-facts { display: flex; gap: clamp(1.3rem, 4vw, 3.6rem); margin: 3.1rem 0 0; }
-.portfolio-facts div { padding-left: 0.85rem; border-left: 1px solid var(--line); }
-.portfolio-facts dt { color: #7e8793; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
-.portfolio-facts dd { margin: 0.4rem 0 0; font-family: Georgia, serif; font-size: 1.05rem; }
 
 .portfolio-research-card {
   position: relative;
@@ -413,7 +385,8 @@ body.sora-story-open { overflow: hidden; }
 .sora-story[aria-hidden="false"] { opacity: 1; visibility: visible; pointer-events: auto; }
 .sora-story-background,
 .sora-story-vignette { position: absolute; inset: 0; pointer-events: none; }
-.sora-story-background { z-index: -2; background: linear-gradient(90deg, rgba(3, 11, 22, 0.75), rgba(3, 11, 22, 0.12) 52%, rgba(3, 11, 22, 0.34)), url("/assets/galgame/backgrounds/night-plaza.png") center / cover; transform: scale(1.02); }
+.sora-story-background { z-index: -2; transform: scale(1.02); }
+.sora-story.has-scene .sora-story-background { background: linear-gradient(90deg, rgba(3, 11, 22, 0.75), rgba(3, 11, 22, 0.12) 52%, rgba(3, 11, 22, 0.34)), var(--plaza-scene) center / cover; }
 .sora-story-vignette { z-index: -1; background: radial-gradient(circle at 72% 33%, rgba(139, 230, 244, 0.13), transparent 23%), linear-gradient(180deg, rgba(4, 12, 22, 0.16), transparent 45%, rgba(2, 8, 16, 0.74)); box-shadow: inset 0 0 170px rgba(0, 0, 0, 0.52); }
 .sora-story-header { position: absolute; z-index: 20; top: 0; right: 0; left: 0; display: flex; align-items: center; min-height: 76px; padding: 0 clamp(1rem, 3vw, 3.5rem); border-bottom: 1px solid rgba(255, 255, 255, 0.12); background: rgba(3, 11, 22, 0.62); backdrop-filter: blur(12px); }
 .sora-story-brand span,
@@ -435,8 +408,8 @@ body.sora-story-open { overflow: hidden; }
 .sora-story-character { position: absolute; z-index: 2; right: clamp(-7rem, -4vw, -2rem); bottom: clamp(10.5rem, 20vh, 13rem); width: min(60vw, 1040px); opacity: 1; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.34)); translate: var(--story-character-x, 0vw) var(--story-character-y, 0vh); transform-origin: 50% 100%; transition: opacity 140ms ease; will-change: transform, translate, opacity; }
 .sora-story-character.is-preparing { opacity: 0; }
 .sora-story-character-frame { position: relative; width: 100%; aspect-ratio: 1680 / 1020; contain: paint; transform: translateZ(0); }
-.sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); transition: opacity 120ms linear; will-change: opacity; }
-.sora-story-sprite-set.is-incoming { z-index: 1; }
+.sora-story-sprite-set { position: absolute; inset: 0; opacity: 0; visibility: visible; pointer-events: none; backface-visibility: hidden; transform: translateZ(0); }
+.sora-story-sprite-set.is-incoming { z-index: 1; transition: opacity 120ms linear; will-change: opacity; }
 .sora-story-sprite-set.is-active { opacity: 1; }
 .sora-story-blink-overlay {
   position: absolute;
@@ -498,7 +471,6 @@ body.sora-story-open { overflow: hidden; }
   .portfolio-nav a::after { display: none; }
   .portfolio-story-link { margin-left: auto; }
   .portfolio-menu-button { display: block; margin-left: 0.5rem; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); }
-  .portfolio-hero { grid-template-columns: minmax(0, 1fr) minmax(340px, 0.72fr); gap: 2.5rem; }
   .portfolio-research-card { height: 500px; }
   .sora-story-topics { display: none; }
   .sora-story-character { right: -12rem; width: max(760px, 72vw); }
@@ -511,11 +483,6 @@ body.sora-story-open { overflow: hidden; }
   .portfolio-story-link { padding: 0.55rem 0.65rem; }
   .portfolio-menu-button { padding: 0.55rem 0.65rem; }
   .portfolio-nav { top: 68px; }
-  .portfolio-hero { display: block; width: min(100% - 2rem, 620px); min-height: 0; padding: 4rem 0 3rem; }
-  .portfolio-hero h1 { font-size: clamp(3.5rem, 18vw, 6rem); }
-  .portfolio-lede { margin-top: 1.7rem; }
-  .portfolio-facts { gap: 0.8rem; justify-content: space-between; }
-  .portfolio-facts div { flex: 1; }
   .portfolio-research-card { height: 410px; margin-top: 3rem; }
   .profile-section { display: block; width: min(100% - 2rem, 620px); padding: 4.5rem 0; scroll-margin-top: 68px; }
   .profile-section-heading { margin-bottom: 2.5rem; }
@@ -585,25 +552,27 @@ body.hero-past .portfolio-menu-button { border-color: rgba(16, 27, 44, 0.2); bac
 
 .portfolio-hero {
   position: relative;
-  display: block;
-  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 5rem);
   min-height: 100svh;
-  padding: clamp(9rem, 15vh, 12rem) clamp(2rem, 6vw, 7rem) 5rem;
+  padding-block-start: clamp(6.5rem, 14vh, 9rem);
+  padding-inline: max(clamp(2rem, 6vw, 7rem), calc((100% - 90rem) / 2));
   overflow: hidden;
   isolation: isolate;
+  background: var(--navy);
 }
 
 .portfolio-hero::before {
+  position: absolute;
   z-index: -3;
   inset: 0;
-  width: auto;
-  aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
+  content: "";
   background:
     linear-gradient(90deg, rgba(2, 9, 17, 0.9) 0%, rgba(3, 11, 20, 0.72) 37%, rgba(3, 11, 20, 0.16) 70%, rgba(3, 11, 20, 0.35) 100%),
     linear-gradient(180deg, rgba(2, 7, 13, 0.15), rgba(2, 7, 13, 0.46)),
-    url("/assets/galgame/backgrounds/night-street.png") center / cover;
+    var(--street-scene) center / cover;
 }
 
 .portfolio-hero::after {
@@ -615,23 +584,17 @@ body.hero-past .portfolio-menu-button { border-color: rgba(16, 27, 44, 0.2); bac
   pointer-events: none;
 }
 
-.portfolio-hero-copy { position: relative; z-index: 5; width: min(54vw, 820px); color: #fff; }
-.portfolio-kicker { color: var(--cyan); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
-.portfolio-hero h1 { max-width: 820px; color: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: clamp(4.7rem, 8.7vw, 9.4rem); font-weight: 650; line-height: 0.82; letter-spacing: -0.07em; text-shadow: 0 3px 36px rgba(0, 0, 0, 0.36); }
-.portfolio-hero h1 span { color: var(--cyan); }
-.portfolio-lede { max-width: 600px; color: rgba(241, 247, 251, 0.78); text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4); }
+.portfolio-hero-copy { position: relative; z-index: 5; max-width: 36rem; padding-bottom: 2rem; color: #fff; }
+.portfolio-kicker { margin-bottom: 0.9rem; color: var(--cyan); line-height: 1.55; letter-spacing: 0.13em; }
+.portfolio-hero h1 { margin: 0; color: #fff; font-size: clamp(3rem, 5.8vw, 5.35rem); font-weight: 650; line-height: 1; letter-spacing: -0.065em; }
+.portfolio-hero h1 span { display: inline-block; font-size: 0.48em; font-weight: 400; letter-spacing: -0.035em; white-space: nowrap; }
+.portfolio-hero-focus { margin: 0.65rem 0 0; color: var(--cyan); font-size: clamp(1.4rem, 3vw, 2.7rem); font-weight: 600; line-height: 1.14; letter-spacing: -0.035em; }
+.portfolio-lede { max-width: 46ch; margin: 1.25rem 0 0; color: #e3edf3; font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.65; }
 .portfolio-button-primary { border-color: #fff; background: #fff; color: var(--navy); }
 .portfolio-button-secondary { border-color: rgba(255, 255, 255, 0.7); background: rgba(5, 16, 28, 0.2); color: #fff; backdrop-filter: blur(8px); }
-.portfolio-facts div { border-color: rgba(255, 255, 255, 0.28); }
-.portfolio-facts dt { color: rgba(219, 237, 247, 0.56); }
-.portfolio-facts dd { color: #fff; }
 
-.portfolio-sora-hero { position: absolute; z-index: 2; inset: 76px 0 0 36%; pointer-events: none; }
-.portfolio-sora-hero > img { position: absolute; right: clamp(-15rem, -9vw, -7rem); bottom: clamp(-1rem, -1vh, 0rem); width: min(96vw, 1580px); max-width: none; height: auto; margin: 0; filter: drop-shadow(0 28px 28px rgba(0, 0, 0, 0.42)); }
-.portfolio-sora-invite { position: absolute; z-index: 6; right: clamp(2rem, 5vw, 6rem); bottom: clamp(2rem, 5vh, 4.5rem); display: grid; grid-template-columns: 1fr auto; min-width: 260px; padding: 0.9rem 1rem; border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(4, 15, 26, 0.74); color: #fff; text-align: left; pointer-events: auto; cursor: pointer; backdrop-filter: blur(12px); }
-.portfolio-sora-invite span { grid-column: 1; color: var(--cyan); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
-.portfolio-sora-invite strong { grid-column: 1; margin-top: 0.22rem; font-size: 0.82rem; }
-.portfolio-sora-invite i { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--cyan); font-style: normal; }
+.portfolio-sora-hero { position: relative; z-index: 2; display: flex; align-self: end; justify-content: center; min-width: 0; pointer-events: none; }
+.portfolio-sora-hero > img { display: block; flex: none; width: min(132%, 65rem); max-width: none; height: auto; margin: 0; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.42)); }
 
 .portfolio-profile { width: 100%; padding: 4rem 0 0; background: #dededb; }
 .profile-section { width: min(1320px, calc(100% - 3rem)); }
@@ -677,12 +640,20 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
 
 @media (max-width: 1080px) {
   .portfolio-header { background: rgba(3, 11, 20, 0.58); backdrop-filter: blur(12px); }
-  .portfolio-hero-copy { width: min(62vw, 720px); }
-  .portfolio-sora-hero { left: 30%; }
-  .portfolio-sora-hero > img { right: -23rem; width: 1380px; }
   .portfolio-nav { background: rgba(6, 18, 29, 0.94); border-color: rgba(255, 255, 255, 0.18); }
   body.hero-past .portfolio-nav { background: rgba(255, 255, 255, 0.97); }
   .sora-story-character { top: auto; right: -22rem; bottom: -8rem; width: max(1380px, 185vh); }
+}
+
+@media (max-width: 900px) {
+  .portfolio-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0; padding: 6.25rem clamp(1rem, 5vw, 2rem) 0; }
+  .portfolio-hero::before { background-position: 56% center; }
+  .portfolio-hero-copy { width: min(100%, 34rem); margin-inline: auto; padding-bottom: 1rem; }
+  .portfolio-hero h1 { font-size: clamp(2.65rem, 12vw, 4.8rem); }
+  .portfolio-hero-focus { font-size: clamp(1.5rem, 6vw, 2.2rem); }
+  .portfolio-hero-actions { gap: 0.55rem; margin-top: 1.35rem; }
+  .portfolio-hero-actions .portfolio-button { padding-inline: 0.9rem; }
+  .portfolio-sora-hero > img { width: min(139%, 36rem); }
 }
 
 @media (max-width: 760px) {
@@ -692,17 +663,6 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
   .portfolio-menu-button { flex-shrink: 0; }
   .portfolio-brand strong { max-width: 64px; }
   .portfolio-story-link { margin-left: auto; }
-  .portfolio-hero { width: 100%; min-height: max(860px, 100svh); padding: 7rem 1rem 2rem; }
-  .portfolio-hero::before { background-position: 42% center; }
-  .portfolio-hero-copy { width: 100%; }
-  .portfolio-hero h1 { max-width: 360px; font-size: clamp(3.2rem, 15.5vw, 4.5rem); line-height: 0.9; }
-  .portfolio-lede { max-width: 360px; }
-  .portfolio-facts { max-width: 370px; gap: 0; }
-  .portfolio-facts dt { letter-spacing: 0.1em; }
-  .portfolio-facts dd { font-size: 0.94rem; }
-  .portfolio-sora-hero { inset: auto 0 0 0; height: 52%; }
-  .portfolio-sora-hero > img { right: -23rem; bottom: 2.4rem; width: 900px; }
-  .portfolio-sora-invite { right: 1rem; bottom: 1rem; min-width: 230px; }
   .portfolio-profile { padding-top: 1rem; }
   .profile-section,
   .profile-contact { width: calc(100% - 1rem); }
@@ -724,6 +684,7 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
     -ms-overflow-style: none;
   }
   .sora-story-questions::-webkit-scrollbar { display: none; }
+  .sora-story-advance { right: 0.5rem; width: 2.6rem; height: 2.6rem; }
   .sora-story-dialogue {
     bottom: var(--story-mobile-bottom);
     height: var(--story-dialogue-mobile-height);
@@ -744,6 +705,7 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .galgame-page *,
   .galgame-page *::before,
   .galgame-page *::after { scroll-behavior: auto !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
@@ -850,7 +812,10 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
 .publication-private > p strong { color: #344656; font-size: 0.64rem; }
 .publication-private > p span { margin-top: 0.25rem; color: #89919a; font-size: 0.54rem; }
 
-.profile-interlude { position: relative; min-height: min(62vw, 760px); margin: 0; overflow: hidden; background: linear-gradient(90deg, rgba(5, 15, 25, 0.72), rgba(5, 15, 25, 0.08) 75%), url("/assets/galgame/backgrounds/day-apartment.png") center 48% / cover; }
+.profile-interlude { position: relative; min-height: min(62vw, 760px); margin: 0; overflow: hidden; background: var(--navy); }
+.profile-interlude > img, .profile-interlude::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+.profile-interlude > img { object-fit: cover; object-position: center 48%; margin: 0; }
+.profile-interlude::before { z-index: 1; content: ""; background: linear-gradient(90deg, rgba(5, 15, 25, 0.72), rgba(5, 15, 25, 0.08) 75%); }
 .profile-interlude::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, rgba(8, 17, 26, 0.05), rgba(8, 17, 26, 0.5)); }
 .profile-interlude figcaption { position: absolute; z-index: 1; right: clamp(1.5rem, 7vw, 8rem); bottom: clamp(2rem, 7vw, 7rem); left: clamp(1.5rem, 7vw, 8rem); color: #fff; }
 .profile-interlude span,
@@ -923,7 +888,8 @@ body.hero-past .sora-dock { opacity: 1; pointer-events: auto; transform: none; }
   .publication-featured h3 { font-size: clamp(1.45rem, 7vw, 2.1rem); }
   .publication-private .publication-redaction { grid-template-columns: 0.65fr 1fr; }
   .publication-private .publication-redaction i:last-child { display: none; }
-  .profile-interlude { min-height: 78svh; background-position: 58% center; }
+  .profile-interlude { min-height: 78svh; }
+  .profile-interlude > img { object-position: 58% center; }
   .profile-research-editorial .profile-section-heading { display: block; }
   .profile-research-editorial .profile-section-heading > p { margin-bottom: 1.4rem; }
   .research-thread-list article { grid-template-columns: 30px minmax(0, 1fr); gap: 0.7rem; }

@@ -6,7 +6,7 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Morris Yu Jiaqian"
+title                    : "Jiaqian Yu (Morris Yu)"
 description              : "PhD researcher at PolyU working on AI for social good across graph learning, accessibility, hospitality, and human-centred computing."
 repository               : "MorrisYUJQ/MorrisYUJQ.github.io"
 url                      : "https://morrisyujq.github.io"
@@ -23,7 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 
 # Site Author
 author:
-  name             : "Morris YU JIAQIAN"
+  name             : "Jiaqian Yu"
   avatar           :
   bio              : "PhD Student in Computing, PolyU Hong Kong"
   location         : "Ningbo, China"
@@ -129,6 +129,10 @@ defaults:
     values:
       layout: default
       author_profile: true
+  - scope:
+      path: "_pages/sora-editor.html"
+    values:
+      sitemap: false
 
 
 # Sass/SCSS

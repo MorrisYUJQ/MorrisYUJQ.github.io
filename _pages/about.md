@@ -1,8 +1,8 @@
 ---
 permalink: /
 layout: galgame
-title: "Morris Yu — AI for Social Good, Graph Learning and Human-Centred Systems"
-excerpt: "Academic profile of Morris Yu, a PhD researcher at The Hong Kong Polytechnic University working on AI for social good across graph learning, accessibility, hospitality, and human-centred computing."
+title: "Jiaqian Yu (Morris Yu) | Computing PhD Student at PolyU"
+excerpt: "Jiaqian Yu (Morris Yu) is a PhD student in Computing at The Hong Kong Polytechnic University. His research spans graph learning, accessibility and AI for social good."
 author_profile: false
 galgame: true
 redirect_from:
@@ -81,6 +81,7 @@ redirect_from:
 </section>
 
 <figure class="profile-interlude" aria-label="A research interlude connecting technical systems with human experience">
+  <img src="/assets/galgame/backgrounds/day-apartment.webp" alt="" loading="lazy" decoding="async">
   <figcaption><span>Between model and experience</span><strong>Relationships are the real data.</strong></figcaption>
 </figure>
 

@@ -17,31 +17,35 @@ $page = Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8
 $dataText = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8
 $data = $dataText | ConvertFrom-Json
 
-if (Test-Path -LiteralPath $outputPath) {
-    $existing = Get-Content -LiteralPath $outputPath -Raw -Encoding UTF8
-    $headMatch = [regex]::Match($existing, '(?s)<head>.*?</head>')
-}
-
-if ($headMatch.Success) {
-    $head = $headMatch.Value -replace '(?s)\s*<link rel="stylesheet" href="/assets/css/galgame-v2\.css[^>]*>', ''
-    $pageTitle = [regex]::Match($page, '(?m)^title:\s*"([^"]+)"').Groups[1].Value
-    $pageExcerpt = [regex]::Match($page, '(?m)^excerpt:\s*"([^"]+)"').Groups[1].Value
-    if ($pageTitle) {
-        $head = [regex]::Replace($head, '(?s)<title>.*?</title>', "<title>$pageTitle</title>", 1)
-        $head = [regex]::Replace($head, '<meta property="og:title" content="[^"]*">', "<meta property=`"og:title`" content=`"$pageTitle`">", 1)
-    }
-    if ($pageExcerpt) {
-        $head = [regex]::Replace($head, '<meta property="og:description" content="[^"]*">', "<meta property=`"og:description`" content=`"$pageExcerpt`">", 1)
-    }
-    $head = $head.Replace('/assets/galgame/backgrounds/night-plaza.png', '/assets/galgame/backgrounds/night-street.png')
-    $head = [regex]::Replace($head, '/assets/galgame/character/sprites/neutral\.png\?v=[^"]+', "/assets/galgame/character/sprites/neutral.png?v=$($data.character.assetVersion)")
-    $styleLink = "    <link rel=`"stylesheet`" href=`"/assets/css/galgame-v2.css?v=$($data.character.assetVersion)`">`r`n"
-    $head = $head -replace '</head>', ($styleLink + '  </head>')
-    $layout = [regex]::Replace($layout, '(?s)<head>.*?</head>', [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $head }, 1)
-} else {
-    $layout = $layout -replace '\{% include head\.html %\}', '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-    $layout = $layout -replace '\{% include head/custom\.html %\}', '<meta name="baseurl" content="">'
-}
+# Resolve the homepage head from source, even for a clean preview build.
+$config = Get-Content -LiteralPath (Join-Path $ProjectRoot "_config.yml") -Raw -Encoding UTF8
+$siteUrl = [regex]::Match($config, '(?m)^url\s*:\s*"([^"]+)"').Groups[1].Value
+$siteTitle = [regex]::Match($config, '(?m)^title\s*:\s*"([^"]+)"').Groups[1].Value
+$author = [regex]::Match($config, '(?m)^  name\s*:\s*"([^"]+)"').Groups[1].Value
+$github = [regex]::Match($config, '(?m)^  github\s*:\s*"([^"]+)"').Groups[1].Value
+$pageTitle = [regex]::Match($page, '(?m)^title:\s*"([^"]+)"').Groups[1].Value
+$pageExcerpt = [regex]::Match($page, '(?m)^excerpt:\s*"([^"]+)"').Groups[1].Value
+$custom = Get-Content -LiteralPath (Join-Path $ProjectRoot "_includes\head\custom.html") -Raw -Encoding UTF8
+$custom = [regex]::Match($custom, '(?s)\{% if page.galgame %\}\s*(<link rel="preload".*?)\{% else %\}').Groups[1].Value
+$custom = $custom.Replace("{{ '/' | absolute_url | jsonify }}", (ConvertTo-Json "$siteUrl/"))
+$custom = $custom.Replace('{{ page.title | jsonify }}', (ConvertTo-Json $pageTitle))
+$custom = $custom.Replace('{{ site.author.name | jsonify }}', (ConvertTo-Json $author))
+$custom = $custom.Replace('{{ site.author.name | escape }}', $author).Replace('{{ site.author.github }}', $github)
+$custom = [regex]::Replace($custom, "\{\{ '([^']+)' \| absolute_url \}\}", ($siteUrl + '$1'))
+$head = @"
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$pageTitle</title>
+<link rel="canonical" href="$siteUrl/">
+<meta name="description" content="$pageExcerpt">
+<meta property="og:title" content="$pageTitle">
+<meta property="og:site_name" content="$siteTitle">
+<meta property="og:description" content="$pageExcerpt">
+<meta property="og:url" content="$siteUrl/">
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="/images/site.webmanifest">
+"@
+$layout = $layout.Replace('{% include head.html %}', $head).Replace('{% include head/custom.html %}', $custom)
 
 $topicButtons = foreach ($topic in $data.topics) {
     "            <button type=`"button`" data-story-topic=`"$($topic.id)`">$($topic.number) · $($topic.label)</button>"
@@ -67,6 +71,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\css") |
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\js") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\backgrounds") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\character\sprites") | Out-Null
+New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\character\library") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\audio") | Out-Null
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\css\galgame-v2.css") -Destination (Join-Path $OutputRoot "assets\css\galgame-v2.css") -Force
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\js\galgame.js") -Destination (Join-Path $OutputRoot "assets\js\galgame.js") -Force
@@ -74,6 +79,7 @@ Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\css\sora-editor.css") -De
 Copy-Item -LiteralPath (Join-Path $ProjectRoot "assets\js\sora-editor.js") -Destination (Join-Path $OutputRoot "assets\js\sora-editor.js") -Force
 Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\backgrounds\*") -Destination (Join-Path $OutputRoot "assets\galgame\backgrounds") -Force
 Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\character\sprites\*") -Destination (Join-Path $OutputRoot "assets\galgame\character\sprites") -Force
+Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\character\library\*") -Destination (Join-Path $OutputRoot "assets\galgame\character\library") -Recurse -Force
 if (Test-Path -LiteralPath (Join-Path $ProjectRoot "assets\galgame\audio")) {
     Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\audio\*") -Destination (Join-Path $OutputRoot "assets\galgame\audio") -Force
 }
