@@ -3,7 +3,7 @@
   <head>
     {% include head.html %}
     {% include head/custom.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/galgame-v2.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}">
+    <link rel="stylesheet" href="{{ '/assets/css/galgame-v2.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}-profile">
   </head>
   <body class="galgame-page">
     <a class="galgame-skip-link" href="#profile-content">Skip to profile</a>
@@ -42,8 +42,8 @@
             <h1 id="hero-title">Jiaqian Yu <span>(Morris Yu)</span></h1>
             <p class="portfolio-hero-focus">AI for social good</p>
             <p class="portfolio-lede">
-              I study how AI can make information more accessible, support decisions in hospitality,
-              and help people connect. My work draws on graph learning and human–AI interaction.
+              I build tools for readers with dyslexia, study how people live with AI companions
+              and design recommender systems for hospitality.
             </p>
             <div class="portfolio-hero-actions">
               <a class="portfolio-button portfolio-button-primary" href="#publications">View publications</a>
@@ -69,7 +69,7 @@
 
       <footer class="portfolio-footer">
         <span>© {{ site.time | date: '%Y' }} Morris Yu</span>
-        <span>Research, hospitality, and a little game spirit.</span>
+        <span>Updated December 2026 · Your guide is Sora</span>
       </footer>
 
       <aside class="sora-assistant" data-assistant aria-hidden="true" aria-label="Ask Sora">
