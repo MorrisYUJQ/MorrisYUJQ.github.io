@@ -61,6 +61,7 @@
     activeLine: null,
     activeSurface: "assistant",
     activeCue: -1,
+    subtitleBreak: null,
     estimatedDuration: 1,
     playbackToken: 0,
     cueTimer: 0,
@@ -459,16 +460,31 @@
   function setDialogue(surface, line) {
     var japanese = surface === "story" ? elements.storyJapanese : elements.assistantJapanese;
     var subtitle = surface === "story" ? elements.storySubtitle : elements.assistantSubtitle;
-    japanese.textContent = line.ja;
-    typeSubtitle(subtitle, line.en);
+    state.subtitleBreak = surface === "story" && window.matchMedia("(max-width: 480px)").matches
+      ? line.subtitleBreak : null;
+    var split = state.subtitleBreak;
+    japanese.textContent = split ? line.ja.slice(0, split.ja).trim() : line.ja;
+    typeSubtitle(subtitle, split ? line.en.slice(0, split.en).trim() : line.en);
     if (surface === "story" && elements.storyDialogue) {
+      elements.storyDialogue.scrollTop = 0;
       var opacity = Math.max(0.2, Math.min(1, Number(line.dialogueOpacity == null ? 0.9 : line.dialogueOpacity)));
       elements.storyDialogue.style.setProperty("--story-dialogue-opacity", opacity);
     }
   }
 
+  function showSecondSubtitle() {
+    var split = state.subtitleBreak;
+    if (!split) return;
+    state.subtitleBreak = null;
+    window.clearInterval(state.typingTimer);
+    elements.storyJapanese.textContent = state.activeLine.ja.slice(split.ja);
+    elements.storySubtitle.textContent = state.activeLine.en.slice(split.en);
+    elements.storyDialogue.scrollTop = 0;
+  }
+
   function updateTimeline(seconds) {
     if (!state.activeLine) return;
+    if (state.subtitleBreak && seconds >= state.subtitleBreak.at) showSecondSubtitle();
     var cues = state.activeLine.cues || [];
     for (var index = state.activeCue + 1; index < cues.length; index += 1) {
       if (seconds < cues[index].at) break;
@@ -479,6 +495,7 @@
 
   function finishLine() {
     if (!state.activeLine) return;
+    showSecondSubtitle();
     var line = state.activeLine;
     var surface = state.activeSurface;
     var cues = line.cues || [];
@@ -494,7 +511,7 @@
     }
   }
 
-  // Muted/failed audio only needs a wake-up at the next cue or end of line.
+  // Muted/failed audio only needs a wake-up for a cue, subtitle change or line end.
   function runFallbackTimeline(token) {
     if (token !== state.playbackToken || !state.activeLine || state.cueTimer) return;
     var start = performance.now() - (elements.audio ? elements.audio.currentTime * 1000 : 0);
@@ -508,6 +525,7 @@
       }
       var next = (state.activeLine.cues || [])[state.activeCue + 1];
       var until = next ? next.at : state.estimatedDuration;
+      if (state.subtitleBreak) until = Math.min(until, state.subtitleBreak.at);
       state.cueTimer = window.setTimeout(tick, Math.max(1, Math.ceil((until - seconds) * 1000)));
     }
     tick();
@@ -526,7 +544,9 @@
     setDialogue(surface, line);
     var cues = line.cues || [];
     var lastCueTime = cues.length ? cues[cues.length - 1].at : 0;
-    state.estimatedDuration = Math.max(lastCueTime + 1.7, line.ja.length * 0.085, 3.8);
+    state.estimatedDuration = line.duration > lastCueTime
+      ? line.duration
+      : Math.max(lastCueTime + 1.7, line.ja.length * 0.085, 3.8);
     updateTimeline(0);
 
     if (!state.muted && data.audioReady && line.audio && elements.audio) {

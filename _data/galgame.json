@@ -6,7 +6,7 @@
     "expressionBase": "/assets/galgame/character/library/legacy/",
     "expressionExtension": ".webp",
     "libraryBase": "/assets/galgame/character/library/",
-    "assetVersion": "20261213-profile",
+    "assetVersion": "20261213-voice3",
     "neutralExpression": "neutral-home",
     "nonBlinkingExpressions": [
       "calm",
@@ -193,8 +193,8 @@
     ]
   },
   "assistantGreeting": {
-    "ja": "やっほー、一ノ瀬空だよ。何から見る？ 気になるのを選んで。難しい話が出てきたら、私がちゃんと噛み砕いてあげるから。",
-    "en": "Hey, Sora here. Where should we start? Pick whatever catches your eye. If things get technical, I’ll break them down for you.",
+    "ja": "はーい、呼んだー？　……あ、モリスの話？　なーんだ、私に用かと思ったのに。で、何が聞きたいの？",
+    "en": "Heeey, you called? Oh, you’re here about Morris? And here I thought you wanted to talk to me. So, what do you want to know?",
     "audio": "assistant-greeting.mp3",
     "cues": [
       {
@@ -207,11 +207,12 @@
         "positionY": 13
       }
     ],
-    "dialogueOpacity": 0.45
+    "dialogueOpacity": 0.45,
+    "duration": 9.27
   },
   "intro": {
-    "ja": "こんばんはー！ 一ノ瀬空です。今日はあいつのことを、私が案内してあげる。研究って聞くだけで身構えなくていいよ。ゲームのチュートリアルみたいに、ひとつずつ見れば平気だから。",
-    "en": "Good evening! I’m Sora. Today I’ll show you around that guy’s profile. Don’t tense up just because it says ‘research.’ Think of it as a game tutorial: one step at a time.",
+    "ja": "いらっしゃいませー！……って、やだ。バイトの癖でつい。私、一ノ瀬空。モリスのことなら任せといて。あいつのこと、結構詳しいのよ、私。",
+    "en": "Welcome in! …Oh, whoops. Force of habit from my part-time job. I’m Sora Ichinose. You want to know about Morris? Leave it to me. I know that guy pretty well.",
     "audio": "intro.mp3",
     "cues": [
       {
@@ -224,7 +225,13 @@
         "positionY": 13
       }
     ],
-    "dialogueOpacity": 0.45
+    "dialogueOpacity": 0.45,
+    "duration": 12.56,
+    "subtitleBreak": {
+      "at": 6.9,
+      "ja": 34,
+      "en": 82
+    }
   },
   "topics": [
     {
@@ -235,8 +242,8 @@
         {
           "prompt": "Who is Morris?",
           "answer": {
-            "ja": "モリス？ あいつなら、香港理工大学でコンピューティングの博士課程に進んだ研究者だよ。人と技術の間にある、ちょっとややこしい問題を研究してるの。まあ、説明係は私なんだけどね。",
-            "en": "Morris? That guy is now a PhD researcher in Computing at PolyU, working on the complicated problems between people and technology. I’m the one making all of that understandable, of course.",
+            "ja": "え、モリス？　どんな人って、そりゃあ……あれ？　いざ聞かれると難しいわね。香港理工大学の博士課程で、AIの研究してるの。",
+            "en": "Morris? What’s he like? Well, he’s… Huh. That’s harder to answer than I thought. He’s a PhD student at Hong Kong Polytechnic University, working on AI.",
             "audio": "welcome-who.mp3",
             "cues": [
               {
@@ -249,7 +256,7 @@
                 "positionY": 13
               },
               {
-                "at": 7.31,
+                "at": 4.2,
                 "expression": "bashful",
                 "motion": "nod",
                 "pose": "wave",
@@ -258,7 +265,7 @@
                 "positionY": 13
               },
               {
-                "at": 12.68,
+                "at": 8.2,
                 "expression": "focused",
                 "motion": "still",
                 "pose": "wave",
@@ -267,14 +274,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 12.43,
+            "subtitleBreak": {
+              "at": 8.2,
+              "ja": 37,
+              "en": 81
+            }
           }
         },
         {
           "prompt": "How should I explore?",
           "answer": {
-            "ja": "上の項目から順番に見てもいいし、気になる質問だけ選んでもいいよ。どこから始めてもセーブデータは消えないから、安心して好きなところを押してみて。",
-            "en": "Follow the sections in order or jump straight to any question you like. Start anywhere—your save data is perfectly safe.",
+            "ja": "好きなの選んでいいよー。あ、私これ！　「モリスってどんな人？」……って、答えるの私じゃん。",
+            "en": "Pick whichever one you like. Ooh, I’ll take this one. “What’s Morris like?” …Wait. I’m the one who has to answer that.",
             "audio": "welcome-how.mp3",
             "cues": [
               {
@@ -287,7 +300,7 @@
                 "positionY": 13
               },
               {
-                "at": 8.76,
+                "at": 6.42,
                 "expression": "calm",
                 "motion": "nod",
                 "pose": "wave",
@@ -296,7 +309,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 8.46,
+            "subtitleBreak": {
+              "at": 4.3,
+              "ja": 19,
+              "en": 54
+            }
           }
         }
       ]
@@ -309,8 +328,8 @@
         {
           "prompt": "What makes his background unusual?",
           "answer": {
-            "ja": "スイスでホテルを勉強して、投資やホテルの現場も経験して、それからエーアイ研究。普通なら別々に見えるでしょ？ あいつは全部を一本のルートにつないじゃった。そういうところ、ちょっと面白いよね。",
-            "en": "He studied hospitality in Switzerland, worked in investment and hotel operations, and then moved into AI research. Those paths may look unrelated, but that guy connected them into one route. It is rather interesting, isn’t it?",
+            "ja": "あいつね、スイスでホテル経営の勉強してたの。で、今はAIの研究。……あれ？　でも今もホテルのこと研究してるし。案外、変わってないのかも。",
+            "en": "He studied hotel management in Switzerland. Now he’s doing AI research. …Hang on. He’s still studying hotels, though. Maybe he hasn’t changed all that much.",
             "audio": "about-background.mp3",
             "cues": [
               {
@@ -323,7 +342,7 @@
                 "positionY": 13
               },
               {
-                "at": 7.44,
+                "at": 4.4,
                 "expression": "smile",
                 "motion": "nod",
                 "pose": "wave",
@@ -332,7 +351,7 @@
                 "positionY": 13
               },
               {
-                "at": 13.84,
+                "at": 6.7,
                 "expression": "cat-mouth",
                 "motion": "nod",
                 "pose": "wave",
@@ -341,14 +360,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 12.25,
+            "subtitleBreak": {
+              "at": 6.7,
+              "ja": 32,
+              "en": 72
+            }
           }
         },
         {
           "prompt": "What motivates him?",
           "answer": {
-            "ja": "精度が上がった、はい終わり。あいつがやりたいのは、そういう研究じゃないみたい。読むこと、選ぶこと、誰かとつながることを、エーアイで少しでも楽にする。大きく言えば、エーアイ・フォー・ソーシャルグッドってやつね。",
-            "en": "A higher score and then we are done—that is not the kind of research he wants. He wants AI to make reading, choosing, and connecting with others a little easier. The broad direction is AI for Social Good.",
+            "ja": "例えばさ、問題文が短くなったら読みやすいじゃない？　やったー、って思ったら、解くのに必要なとこまで消えてました。……おい。あいつ、そういうとこが気になるんだって。",
+            "en": "Say a question gets shorter and easier to read. Great! …Except now a clue you need to solve it is gone. Hey! That’s the sort of thing Morris worries about.",
             "audio": "about-motivation.mp3",
             "cues": [
               {
@@ -361,7 +386,7 @@
                 "positionY": 13
               },
               {
-                "at": 1.34,
+                "at": 4.7,
                 "expression": "smile",
                 "motion": "breathe",
                 "pose": "clasped",
@@ -370,7 +395,7 @@
                 "positionY": 13
               },
               {
-                "at": 2.82,
+                "at": 6.8,
                 "expression": "surprised",
                 "motion": "still",
                 "pose": "clasped",
@@ -379,7 +404,7 @@
                 "positionY": 13
               },
               {
-                "at": 6.85,
+                "at": 9.5,
                 "expression": "pout",
                 "motion": "still",
                 "pose": "clasped",
@@ -388,7 +413,7 @@
                 "positionY": 13
               },
               {
-                "at": 12.76,
+                "at": 10.54,
                 "expression": "calm",
                 "motion": "nod",
                 "pose": "relaxed",
@@ -397,7 +422,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 13.84,
+            "subtitleBreak": {
+              "at": 6.8,
+              "ja": 38,
+              "en": 55
+            }
           }
         }
       ]
@@ -410,8 +441,8 @@
         {
           "prompt": "What does he research?",
           "answer": {
-            "ja": "大きな方向は、エーアイ・フォー・ソーシャルグッド。グラフ学習と推薦だけじゃなくて、アクセシビリティ、ホテル・観光、それに人とエーアイの関係まで。研究テーマ、また増えてない？ まあ、あいつらしいけど。",
-            "en": "The umbrella is AI for Social Good. His work spans graph learning and recommendation, accessibility, hospitality and tourism, and even relationships between people and AI. The topic list keeps growing—very like that guy.",
+            "ja": "あいつの研究？　文章を読みやすくしたり、好みに合うホテルを探したり。あ、あとAIとお喋りするのも。……ねえ、どれから話そっか？",
+            "en": "His research? Making text easier to read, finding a hotel you’d like… Oh, and chatting with AI, too. Which one should we talk about first?",
             "audio": "research-focus.mp3",
             "cues": [
               {
@@ -424,7 +455,7 @@
                 "positionY": 13
               },
               {
-                "at": 4.13,
+                "at": 5.82,
                 "expression": "surprised",
                 "motion": "nod",
                 "pose": "clasped",
@@ -433,7 +464,7 @@
                 "positionY": 13
               },
               {
-                "at": 12.68,
+                "at": 8.75,
                 "expression": "neutral",
                 "motion": "still",
                 "pose": "clasped",
@@ -442,14 +473,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 11.18,
+            "subtitleBreak": {
+              "at": 5.82,
+              "ja": 34,
+              "en": 70
+            }
           }
         },
         {
           "prompt": "What is MEICN-GAT?",
           "answer": {
-            "ja": "メイクン・ガット。名前だけ聞くと必殺技みたいでしょ？ でも、複数レベルの興味と専門家カプセル、グラフ注意機構を組み合わせた、ちゃんとした推薦モデルだよ。しかも、インフォメーション・サイエンシズに掲載済み。やったね。",
-            "en": "MEICN-GAT. It sounds like a special move, doesn’t it? It is actually a recommendation model combining multi-level interests, expert capsules, and graph attention—and it is now published in Information Sciences.",
+            "ja": "例えばさ、高級ホテルに興味のある人が、百人のうち一人だけだったら？　その一人、見つけてあげたいじゃない。そういう時に使うのが、MEICN-GAT。",
+            "en": "Say only one person in a hundred is interested in a luxury hotel. You’d want to find that one person, right? That’s the kind of problem MEICN-GAT tackles.",
             "audio": "research-meicn.mp3",
             "cues": [
               {
@@ -462,7 +499,7 @@
                 "positionY": 13
               },
               {
-                "at": 4.77,
+                "at": 5.85,
                 "expression": "neutral",
                 "motion": "nod",
                 "pose": "clasped",
@@ -471,7 +508,7 @@
                 "positionY": 13
               },
               {
-                "at": 13.21,
+                "at": 8.45,
                 "expression": "calm",
                 "motion": "still",
                 "pose": "clasped",
@@ -480,14 +517,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 11.44,
+            "subtitleBreak": {
+              "at": 5.85,
+              "ja": 34,
+              "en": 66
+            }
           }
         },
         {
           "prompt": "What has he published?",
           "answer": {
-            "ja": "最初のジャーナル論文はメイクン・ガットで、インフォメーション・サイエンシズに掲載されたよ。ディーエフティー・ジェンはアーカイヴで公開中、今はカイへの投稿準備中。それから、メイクン・ガットとディーエフティー・ジェンをホテル・観光に応用する研究が一本ずつ。もう一本は、キューキューに実際に置いたバーチャルコンパニオンを、テクノロジープローブとして使う研究。これもカイへの投稿を準備してる。タイトルはまだ秘密。あいつが発表するまでは、ね。",
-            "en": "His first journal paper, MEICN-GAT, is published in Information Sciences. DFT-GEN is public on arXiv and is being prepared for CHI. Two private studies bring MEICN-GAT and DFT-GEN into vertical hospitality and tourism applications. Another CHI submission in preparation studies a virtual companion technology probe deployed on QQ. Their titles stay private until he is ready to announce them.",
+            "ja": "もう読めるのは二本。最初の一本、ちゃんと学術誌に載ったのよ。もう一本はプレプリント。……ん？　下の三つ？　ふっふっふ。そっちはまだ、誰かさんが発表するまでのお楽しみ。",
+            "en": "Two are out there for you to read. His first paper made it into a journal! The other one’s a preprint. Hm? Those three down there? Hehe. You’ll have to wait for a certain someone to tell you.",
             "audio": "research-publications.mp3",
             "cues": [
               {
@@ -500,7 +543,7 @@
                 "positionY": 13
               },
               {
-                "at": 6.61,
+                "at": 3.45,
                 "expression": "bashful",
                 "motion": "still",
                 "pose": "wave",
@@ -509,7 +552,7 @@
                 "positionY": 13
               },
               {
-                "at": 12.35,
+                "at": 8.28,
                 "expression": "displeased",
                 "motion": "still",
                 "pose": "wave",
@@ -518,7 +561,7 @@
                 "positionY": 13
               },
               {
-                "at": 26.14,
+                "at": 11.6,
                 "expression": "smile",
                 "motion": "still",
                 "pose": "profile",
@@ -527,14 +570,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 15.67,
+            "subtitleBreak": {
+              "at": 8.28,
+              "ja": 42,
+              "en": 103
+            }
           }
         },
         {
           "prompt": "What is the QQ companion probe?",
           "answer": {
-            "ja": "アニメや二次元が好きな人にとって、バーチャルな誰かと一緒にいるって、どんな形なら自然なんだろう。あいつはそれを調べるために、実際にキューキューで動くコンパニオンをテクノロジープローブとして置いたの。完成した正解を見せる研究じゃなくて、日常の会話の中から、あり得る形を探していく研究ね。",
-            "en": "What forms of virtual companionship might feel natural to anime and otaku users? To explore that question, he deployed a working companion on QQ as a technology probe. It does not claim to be the finished answer; it uses everyday interaction to discover what possible forms could look like.",
+            "ja": "私だったらさ、用がなくても話しかけてほしいなあ。……あ、対戦中はダメよ？　負けるから。で、ほかのアニメ好きの子たちは、AIとどんなふうに過ごしたいのかなって。あいつ、QQで実際に試してるんだって。",
+            "en": "Me? I’d love someone to say hi for no particular reason. …Oh, just not during a match. I’d lose. So how would other anime fans like to spend time with an AI companion? Morris is trying out a prototype on QQ to find out.",
             "audio": "research-companion.mp3",
             "cues": [
               {
@@ -547,14 +596,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 16.35,
+            "subtitleBreak": {
+              "at": 7.65,
+              "ja": 43,
+              "en": 97
+            }
           }
         },
         {
           "prompt": "Why AI for Social Good?",
           "answer": {
-            "ja": "技術がすごいだけじゃ、実際に困ってる人の役に立つとは限らないでしょ？ あいつが見たいのは、数字の先で、誰の体験がどう変わったか。だからアクセシビリティも、ホテルも、バーチャルコンパニオンも、根っこのところは同じなんだって。",
-            "en": "Impressive technology does not automatically help people who actually need support. What he cares about is whose experience changes beyond the metric. That is why accessibility, hospitality, and virtual companion AI share the same root.",
+            "ja": "だってさ、いくらすごいAIでも、使ってみて、やっぱり読めませんでした、じゃ困るでしょ？　自分で読めたら、次は自分で選べるじゃない。私、そこがいいなって。",
+            "en": "What good is impressive AI if you still can’t read the text? Once you can read it yourself, you get to make your own choices. That’s what I like about his work.",
             "audio": "research-social-good.mp3",
             "cues": [
               {
@@ -567,7 +622,7 @@
                 "positionY": 13
               },
               {
-                "at": 5.75,
+                "at": 7.48,
                 "expression": "calm",
                 "motion": "still",
                 "pose": "wave",
@@ -576,7 +631,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 13.29,
+            "subtitleBreak": {
+              "at": 7.48,
+              "ja": 44,
+              "en": 61
+            }
           }
         }
       ]
@@ -589,8 +650,8 @@
         {
           "prompt": "What is he studying now?",
           "answer": {
-            "ja": "香港理工大学でエムフィルを修了して、二〇二六年から同じ大学のコンピューティング博士課程に正式進学。指導教員はチャン・チェン教授だよ。つまり、エンディングじゃなくて次の章が始まったところね。研究テーマも増えたし、あいつ、ちゃんと最後まで攻略できるのかな。",
-            "en": "After completing his MPhil at PolyU, he formally began a PhD in Computing there in 2026 under the supervision of Prof. Chen Zhang. So this was not the ending—it was the start of the next chapter. With more research themes unlocked, let us see whether that guy can clear them all.",
+            "ja": "大学？　香港理工大学。うん、前とおんなじ。あ、でもね、MPhilはもう修了したのよ。2026年からは、そこでコンピューティングの博士課程に進んだの。",
+            "en": "His university? Hong Kong PolyU. Yep, same place. But he’s finished his MPhil! He started his PhD in Computing there in 2026.",
             "audio": "education-polyu.mp3",
             "cues": [
               {
@@ -603,7 +664,7 @@
                 "positionY": 13
               },
               {
-                "at": 11.28,
+                "at": 5.4,
                 "expression": "displeased",
                 "motion": "still",
                 "pose": "clasped",
@@ -612,14 +673,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 14.0,
+            "subtitleBreak": {
+              "at": 8.94,
+              "ja": 42,
+              "en": 79
+            }
           }
         },
         {
           "prompt": "Where did hospitality enter the story?",
           "answer": {
-            "ja": "レ・ロッシュでホスピタリティ経営を学んで、成績は三・七九。お客さんが何を感じて、どこで困って、何をいい体験だと思うのか。そういう見方は、この頃にしっかりレベル上げしたみたい。",
-            "en": "At Les Roches he studied hospitality management and graduated with a 3.79 GPA. That is where he learned to notice what guests feel, where they struggle, and what makes an experience genuinely good.",
+            "ja": "スイスのレ・ロッシュっていう学校で、ホテル経営を勉強してたんだって。ね、スイスよ、スイス。……私だったら、パン屋さん巡りだけで一日終わりそう。",
+            "en": "He studied hospitality management at Les Roches in Switzerland. Switzerland! …I could spend a whole day just going from bakery to bakery.",
             "audio": "education-lesroches.mp3",
             "cues": [
               {
@@ -632,7 +699,7 @@
                 "positionY": 13
               },
               {
-                "at": 5.21,
+                "at": 5.57,
                 "expression": "calm",
                 "motion": "still",
                 "pose": "relaxed",
@@ -641,7 +708,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 11.59,
+            "subtitleBreak": {
+              "at": 5.57,
+              "ja": 34,
+              "en": 64
+            }
           }
         }
       ]
@@ -654,8 +727,8 @@
         {
           "prompt": "What industries has he worked in?",
           "answer": {
-            "ja": "エーアイ研究、投資分析、それからホテル運営。スキルツリーを三本も伸ばしてるの。ばらばらに見えても、現実の人や問題をちゃんと見るってところは、ずっと共通してるみたいだよ。",
-            "en": "His experience spans AI research, investment analysis, and hotel operations—three skill trees connected by the same habit of looking closely at real people and real problems.",
+            "ja": "ホテルで働いてたでしょ、それから投資の分析もしてて、今はAIの研究。……あのさ、これ、全部ひとり分だからね？",
+            "en": "He’s worked in hotel operations and investment analysis, and now he does AI research. …You do know we’re still talking about the same person, right?",
             "audio": "experience-industries.mp3",
             "cues": [
               {
@@ -668,7 +741,7 @@
                 "positionY": 13
               },
               {
-                "at": 4.52,
+                "at": 6.95,
                 "expression": "calm",
                 "motion": "still",
                 "pose": "wave",
@@ -677,14 +750,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 10.6,
+            "subtitleBreak": {
+              "at": 6.95,
+              "ja": 34,
+              "en": 86
+            }
           }
         },
         {
           "prompt": "Which hospitality brands?",
           "answer": {
-            "ja": "インターコンチネンタルと、上海グランド・ケンピンスキー。ホテルの現場で、いい体験って何なのかを自分の目で見てきたんだって。机の上だけで考えたわけじゃない、ってところは大事かもね。",
-            "en": "InterContinental and Grand Kempinski Shanghai. He learned what creates a good guest experience from hotel operations, not only from behind a desk.",
+            "ja": "インターコンチネンタルと、上海のグランドケンピンスキー。……ん？　泊まったホテル？　違う違う、あいつが働いてたとこ！",
+            "en": "InterContinental and Grand Kempinski Shanghai. …Hm? Where he stayed? No, no, that’s where he worked!",
             "audio": "experience-hotels.mp3",
             "cues": [
               {
@@ -697,7 +776,7 @@
                 "positionY": 13
               },
               {
-                "at": 8.98,
+                "at": 3.96,
                 "expression": "flustered",
                 "motion": "still",
                 "pose": "clasped",
@@ -706,7 +785,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 9.76,
+            "subtitleBreak": {
+              "at": 3.96,
+              "ja": 28,
+              "en": 47
+            }
           }
         }
       ]
@@ -719,8 +804,8 @@
         {
           "prompt": "How can I reach Morris?",
           "answer": {
-            "ja": "研究や共同プロジェクトの話なら、メールがいちばん確実。ギットハブも見られるよ。面白いアイデアがあるなら、あいつがまた新しい研究テーマを増やす前に送ってみたら？",
-            "en": "Email is the most reliable way to discuss research or collaboration, and you can also visit his GitHub. If you have an interesting idea, send it before that guy adds yet another topic to the list.",
+            "ja": "え、私から伝えとく？　……うーん、研究の話でしょ？　途中から私の感想になっちゃうし、あいつに直接メールした方がいいわよ。",
+            "en": "Want me to pass it on? …It’s about research, right? Halfway through I’d be giving him my own opinions. Better email him directly.",
             "audio": "contact-reach.mp3",
             "cues": [
               {
@@ -733,7 +818,7 @@
                 "positionY": 13
               },
               {
-                "at": 9.41,
+                "at": 8.46,
                 "expression": "displeased",
                 "motion": "still",
                 "pose": "wave",
@@ -742,14 +827,20 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 11.15,
+            "subtitleBreak": {
+              "at": 5.62,
+              "ja": 26,
+              "en": 52
+            }
           }
         },
         {
           "prompt": "Where is he based?",
           "answer": {
-            "ja": "今は香港と中国の寧波が拠点。分野をまたぐ話も歓迎だって。場所も専門も違うからこそ、面白いつながりが見つかることもあるでしょ？",
-            "en": "He is based between Hong Kong and Ningbo, China, and welcomes cross-domain conversations. Different places and disciplines can produce the most interesting connections.",
+            "ja": "香港と、中国の寧波。……え、今どっちにいるかって？　ちょっと、そこまで私に聞かれても……本人に聞いてよー。",
+            "en": "Hong Kong and Ningbo, China. …Oh, you mean where he is right now? Hey, how am I supposed to know that? Ask him!",
             "audio": "contact-location.mp3",
             "cues": [
               {
@@ -762,7 +853,13 @@
                 "positionY": 13
               }
             ],
-            "dialogueOpacity": 0.45
+            "dialogueOpacity": 0.45,
+            "duration": 10.31,
+            "subtitleBreak": {
+              "at": 5.54,
+              "ja": 26,
+              "en": 66
+            }
           }
         }
       ]
