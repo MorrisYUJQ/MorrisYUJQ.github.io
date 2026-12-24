@@ -1,0 +1,62 @@
+*{box-sizing:border-box}html,body{margin:0;background:#211423;color:#fff6e7;font-family:"Segoe UI","Microsoft Yahei",sans-serif;overflow:hidden;height:100%;user-select:none}body{--gold:#ffdb98;--glass:#231825b8;--line:1px solid #fff2df45}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}button:hover,button:focus-visible{color:var(--gold)}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}#stage,#world,#pins,#shade,#loading{position:fixed;inset:0;width:100%;height:100%}#world{touch-action:none;cursor:grab}#world:active{cursor:grabbing}#pins,#shade,header,footer{pointer-events:none}#shade{background:linear-gradient(#190e224d,transparent 18%,transparent 76%,#100c1b87),radial-gradient(ellipse at center,transparent 50%,#200f241c)}header,footer{position:fixed;left:3.1vw;right:3.1vw;display:flex;align-items:center;justify-content:space-between;gap:12px}header{top:max(3.8vh,env(safe-area-inset-top))}footer{bottom:max(4.2vh,env(safe-area-inset-bottom))}header button,footer button,nav,.tools{pointer-events:auto}.brand,.tools,nav,#speak{display:flex;gap:12px;align-items:center}.brand{filter:drop-shadow(0 2px 8px #1e0c24a1)}.crest{display:grid;place-content:center;background:#51253690;border:1px solid #ffebcaa8;border-radius:50%;width:48px;height:48px;color:#ffe2b0}.crest svg{width:31px;height:31px;transform:translateY(2px)}h1{margin:0;font:600 24px/1.35 'Yu Mincho','SimSun',serif;letter-spacing:.12em}.brand small{display:block;font-size:10px;letter-spacing:.29em;font-weight:500;margin-top:3px}.tools,nav,#speak{border:var(--line);background:var(--glass);backdrop-filter:blur(15px);border-radius:40px;box-shadow:0 4px 18px #1f10142b}.tools{padding:3px;gap:0}.tools button{display:grid;place-content:center;width:40px;height:40px;border-radius:100%}.tools button:hover,nav button:hover{background:#ffffff12}.tools button[aria-pressed=true]{color:var(--gold)}nav{padding:5px 6px;gap:3px}nav button{width:39px;height:39px;border-radius:24px;font:25px Georgia}#place{display:flex;align-items:center;justify-content:center;gap:12px;width:148px;font:14px 'Microsoft Yahei',sans-serif}#count{font:12px Georgia;color:var(--gold);letter-spacing:.06em}#where{font-weight:500;letter-spacing:.09em}#speak{padding:15px 23px;font-size:14px;letter-spacing:.12em;background:#673443e8;border-color:#ffdfb788}#speak svg{color:#ffd7ad}#speak:hover{background:#813f50}#hint{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;text-shadow:0 2px 6px #120917,0 0 5px #120917;white-space:nowrap;transition:opacity .6s}
+.pin{pointer-events:auto;position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px;display:grid;place-items:center;border-radius:50%;opacity:1;transition:opacity .2s}.pin:before,.pin:after{content:"";position:absolute;border:1px solid #fff0c4bd;border-radius:100%;width:23px;height:23px;background:#45223661;box-shadow:0 0 10px #5c301f85}.pin:after{width:7px;height:7px;background:#ffebbb;box-shadow:0 0 8px #ffd57c}.pin:hover:before,.pin:focus-visible:before{transform:scale(1.32);background:#5e2d41ce}.pin span{position:absolute;bottom:46px;white-space:nowrap;opacity:0;transform:translateY(5px);transition:.25s;border:var(--line);background:#281926e0;padding:6px 12px;border-radius:4px;color:#ffe9c8;font-size:13px;letter-spacing:.06em;pointer-events:none}.pin:hover span,.pin:focus-visible span,.labels .pin span{opacity:1;transform:none}.quiet .pin,.talking .pin,.talking footer{visibility:hidden}.quiet .pin{pointer-events:none}#loading{background:#221929;display:grid;place-items:center;font:32px Georgia,'Yu Mincho',serif;letter-spacing:.18em;text-align:center;transition:opacity .6s;z-index:8}#loading small{display:block;margin-top:19px;font:13px 'Microsoft Yahei';letter-spacing:.12em;color:#e4c59e}.loaded{opacity:0;pointer-events:none}dialog{position:fixed;inset:0;margin:auto auto auto 4vw;width:min(405px,92vw);border:1px solid #f8d6bb47;padding:32px 30px 26px;border-radius:18px;box-shadow:0 24px 70px #1108145e;background:#231b2af5;color:#fff3df;max-height:79dvh;user-select:text;backdrop-filter:blur(18px);scrollbar-width:thin;scrollbar-color:#ac8871 transparent}dialog::backdrop{background:#180d191f}dialog.right{margin:auto 4vw auto auto}dialog small,#speaker{color:var(--gold);font-size:12px;letter-spacing:.15em}dialog h2{font:normal 30px Georgia,'SimSun',serif;letter-spacing:.03em;margin:14px 0 16px}dialog p{margin:9px 0 16px;font-size:14px;line-height:1.85;color:#e1d6d5}dialog h3{margin:18px 0 4px;font-size:16px;line-height:1.5}dialog a,dialog .item{display:inline-block;font-size:14px;color:#ffdfa9;text-underline-offset:4px;margin-right:16px}dialog a:hover{color:white}dialog .item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 2px;border-top:1px solid #ffebdf26;text-align:left}dialog .item:hover{color:white}dialog .item i{font:13px Georgia;color:#ceb9b1}#close,#end,#more{position:absolute;right:12px;top:10px;width:38px;height:38px;color:#f7dfc7;font:24px Georgia}#caption{position:fixed;left:50%;transform:translateX(-50%);bottom:4vh;width:min(760px,92vw);background:linear-gradient(110deg,#281825eb,#211d2bf2);border:var(--line);border-radius:16px;box-shadow:0 10px 32px #1e11173d;padding:18px 50px 22px 28px;backdrop-filter:blur(16px);cursor:pointer}#speaker{font-weight:600}#jp{font:500 clamp(18px,1.6vw,23px)/1.5 'Yu Mincho','SimSun',serif;margin:7px 0}#cn{font-size:15px;line-height:1.6;color:#f2e4dc}#more{top:auto;bottom:10px;color:var(--gold);font-size:18px}#notice{position:fixed;top:15%;left:50%;transform:translateX(-50%);background:var(--glass);padding:10px 18px;border-radius:30px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}#notice.on{opacity:1}
+@media(max-width:860px){#hint{display:none}}@media(max-width:600px){header,footer{left:14px;right:14px}header{top:max(16px,env(safe-area-inset-top))}.tools button{width:34px;height:34px}.crest{display:none}h1{font-size:20px}#place{width:78px;flex-direction:column;gap:1px;font-size:12px}#count{font-size:10px}nav{gap:0;padding:3px}nav button{width:35px}#speak{padding:13px;font-size:13px;gap:7px}#caption{padding:16px 37px 19px 18px}#cn{font-size:14px}#end,#more{right:0}dialog,dialog.right{margin:auto auto 3vh;max-height:60dvh;padding:25px}footer{bottom:max(20px,env(safe-area-inset-bottom))}}@media(max-height:530px){header{top:8px}footer{bottom:8px}#caption{padding-block:8px;bottom:6px}#jp{margin:3px 0;font-size:16px}#cn{font-size:13px}#hint{display:none}}
+[hidden]{display:none!important}
+.pin span{translate:var(--shift,0) 0}
+#notice{white-space:nowrap}
+@media(max-width:600px){#panel:has([data-pet]){max-height:34dvh}#panel:has([data-pet]) p{margin-bottom:6px}dialog,dialog.right{max-height:53dvh}}
+@media(max-width:360px){#place{width:63px}#speak{padding:12px 9px}header,footer{left:10px;right:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cinema :is(header,footer,#shade,#pins){visibility:hidden}
+@media(max-width:600px){
+ dialog.upper,dialog.upper.right{margin:3vh auto auto;max-height:45dvh}
+ #panel.upper:has([data-pet]){max-height:42dvh}
+ .tools button{width:32px}
+ #jp{font-size:17px}
+ .pin[aria-label="和空说话"] span{top:47px;bottom:auto}
+}
+@media(max-width:360px){.tools button{width:30px}.brand small{font-size:9px}h1{font-size:17px}}
+@media(max-height:640px) and (orientation:portrait){#caption{bottom:10px;padding:10px 31px 10px 15px}#jp{font-size:16px;margin:3px 0}#cn{font-size:13px}}
+@media(min-width:1900px){header,footer{zoom:1.35}dialog,#caption{zoom:1.25}.pin:before{width:30px;height:30px}.pin:after{width:9px;height:9px}.pin span{font-size:17px}}
+#mode,#stick{position:fixed;border:var(--line);background:var(--glass);color:#ffe6be;backdrop-filter:blur(12px);border-radius:28px;right:3.1vw;top:calc(3.8vh + 59px);padding:10px 17px;font-size:13px}
+#mode:hover{background:#633b49}
+.walk #world{cursor:grab}.walk #world:active{cursor:grabbing}
+#stick{display:none;touch-action:none;width:105px;height:105px;top:auto;right:auto;bottom:max(96px,13vh);left:5vw;border-radius:100%;background:radial-gradient(#26182766,#26182736);place-items:center;padding:0;backdrop-filter:blur(4px)}
+#stick b{position:absolute;top:1px;font-weight:400}
+#stick span{display:block;width:43px;height:43px;background:#ffedcbab;border-radius:50%;box-shadow:0 2px 14px #351a3055}
+@media(pointer:coarse),(max-width:850px){.walk #stick{display:grid}#mode{top:70px;right:14px;font-size:12px;padding:8px 13px}}
+@media(min-width:1900px){#mode{top:calc(3.8vh + 78px);font-size:18px;padding:13px 24px}}
+:is(.cinema,.quiet) :is(#mode,#stick),.talking #mode{visibility:hidden}
+.walk.talking #stick{bottom:var(--above-caption,35dvh);width:clamp(68px,11dvh,94px);height:clamp(68px,11dvh,94px);left:3vw}
+.walk.talking #stick span{width:41%;height:41%}
+@media(max-height:480px){#stick{bottom:70px;width:87px;height:87px}#mode{top:61px}}
+body.aside #caption{bottom:calc(5vh + 64px);width:min(600px,88vw);padding:12px 42px 14px 22px;background:#201929dc}
+.aside #jp{font-size:18px}.aside #cn{font-size:14px}
+@media(max-width:650px){body.aside #caption{bottom:110px}.aside #jp{font-size:16px}#jp{font-size:17px}#cn{line-height:1.45}#caption{max-height:58dvh;overflow:auto}}
+@media(max-height:530px){#caption{max-height:51dvh;overflow:auto}}
+#panel:has(.jacket){margin:auto;width:min(420px,92vw);max-height:93dvh;padding:22px 20px 18px;text-align:center;background:#241c29f5}
+#panel:has(.jacket)::backdrop{background:#120c1c77;backdrop-filter:blur(3px)}
+.jacket .case{margin:22px auto 18px;width:min(66vw,31dvh,256px);border-radius:5px;background-repeat:no-repeat;box-shadow:-4px 2px 0 #154877,-6px 4px 0 #203044,0 14px 24px #0e061a93}
+#panel .jacket h2{font:500 clamp(17px,2.7vh,22px) Georgia,'Yu Mincho',serif;margin:8px 0 10px}
+.jacket .turn{display:flex;align-items:center;justify-content:center;gap:25px;font:13px Georgia;color:var(--gold)}
+.jacket .turn button{background:#ffffff0c;border:var(--line);height:38px;width:44px;border-radius:20px;font-size:24px}
+.jacket .turn button:hover{background:#ffffff22}
+#panel .jacket a{display:inline-block;margin:12px 0 0;font-size:12px;color:#ccb9ae}
+@media(max-height:495px) and (orientation:landscape){.jacket .case{width:40dvh;margin:0 auto;grid-row:1/5}.jacket{display:grid;grid-template-columns:45% 55%;align-items:center}.jacket small{grid-column:2;grid-row:1}#panel:has(.jacket){width:min(86vw,620px)}}
+#panel:has(.questions){width:min(374px,92vw);max-height:90dvh;padding:25px 26px 16px;background:linear-gradient(145deg,#392330f7,#1f1826f7)}
+.questions h2{font-size:24px;margin:9px 0 17px}
+.questions .item{font-size:15px;color:#fff4dc;min-height:43px;padding:10px 2px;transition:padding .2s,color .2s}
+.questions .item[data-topic]:is(:hover,:focus-visible){padding-left:10px;color:var(--gold);background:linear-gradient(90deg,#ffe0bf15,transparent)}
+.questions .item i{font:21px/1 Georgia;color:var(--gold)}
+.questions .item[data-auto]{color:#dec8c7;font-size:13px;margin-top:6px}
+#panel .info [data-avatar]{color:#ffe0ab;margin-top:16px;padding-top:15px}
+.questions [data-auto] i{font:13px 'Microsoft Yahei',sans-serif;border:1px solid #dfbd8c66;border-radius:20px;padding:3px 14px}
+.questions [aria-pressed=true] i{color:#432334;background:#ffda96}
+@media(max-width:600px){
+ #panel:has(.questions){margin:auto auto 2dvh;max-height:67dvh;padding:18px 20px 12px}
+ .questions .item{font-size:14px;min-height:42px;padding:8px 2px}
+ .questions h2{font-size:21px;margin:6px 0 12px}
+}
+.jacket .case.wide{width:min(78vw,50dvh,320px);box-shadow:-4px 2px 0 #b29075,-6px 4px 0 #412b32,0 14px 24px #0e061a93}
+@media(max-height:495px) and (orientation:landscape){.jacket .case.wide{width:min(32vw,60dvh)}}
+#homepage{pointer-events:auto;color:inherit;text-decoration:none}#homepage:hover small,#homepage:focus-visible small{color:var(--gold)}

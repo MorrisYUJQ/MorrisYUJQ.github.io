@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Explore Morris Yu’s interactive room with Sora. Walk around, browse papers and research notes, or ask about his work at PolyU.">
+<link rel="canonical" href="https://morrisyujq.github.io/room/">
+<link rel="modulepreload" href="lib/three.js"><link rel="modulepreload" href="scene.js">
+<link rel="preload" as="image" href="pc_bg_19c.webp"><link rel="preload" as="image" href="pc_bg_19a.webp">
+<link rel="icon" href="data:,"><title>空の部屋 · Morris Yu</title><link rel="stylesheet" href="room.css"><link rel="stylesheet" href="reading.css"></head>
+<body>
+<noscript><a style="color:white" href="/">This room needs JavaScript. Return to Morris Yu’s homepage.</a></noscript>
+<main id="stage"><canvas id="world" aria-label="空的房间。WASD 或点击地面行走，拖动转身，点击房间中的物件。"></canvas><div id="shade"></div><div id="pins"></div></main>
+<header>
+ <a class="brand" id="homepage" href="https://morrisyujq.github.io/" aria-label="返回 Morris 的主页"><span class="crest"><svg viewBox="0 0 40 40"><path d="M4 17 7 5l10 7h6l10-7 3 12c5 20-37 20-32 0Z"/><path d="M14 19v3m12-3v3m-9 2q3 4 6 0M6 23l-5-1m33 1 5-1"/></svg></span><div><h1>空の部屋</h1><small>← MORRIS YU</small></div></a>
+ <div class="tools">
+ <button id="language" aria-label="Switch to English">EN</button>
+ <button id="light" title="切换昼夜" aria-label="切换昼夜"></button>
+ <button id="voice" title="原声开关" aria-label="原声开关"></button>
+ <button id="guide" title="显示物件名称" aria-label="显示物件名称"><svg viewBox="0 0 24 24"><path d="M3 12Q12-2 21 12Q12 26 3 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+ <button id="hideUI" title="隐藏界面 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M2 12h20"/></svg></button>
+ <button id="screen" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+ </div>
+</header>
+<button id="mode" aria-label="切换到原画全景">原画全景</button>
+<div id="stick" role="group" aria-label="行走摇杆"><span></span><b>↑</b></div>
+<footer>
+ <nav><button id="prev" aria-label="上一处">‹</button><button id="place" aria-label="房间目录"><small id="count">01 / 08</small><strong id="where">房间入口</strong></button><button id="next" aria-label="下一处">›</button></nav>
+ <p id="hint">WASD 或点击地面行走　·　拖动转身</p>
+ <button id="speak"><svg viewBox="0 0 24 24"><path d="M3 9v6m4-9v12m5-15v18m5-15v12m4-9v6"/></svg><span id="askLabel">问空关于我</span></button>
+</footer>
+<div id="loading"><div>空の部屋<small id="status">正在开门 …</small></div></div>
+<div id="caption" hidden><button id="end" aria-label="结束对话">×</button><small id="speaker"></small><p id="jp" lang="ja"></p><div id="cn"></div><button id="more" aria-label="下一句">▸</button></div>
+<dialog id="panel"><button id="panelLang" aria-label="Switch to English">EN</button><button id="close" aria-label="关闭">×</button><div id="copy"></div></dialog>
+<div id="notice" role="status"></div>
+<audio id="iguAudio" preload="none"></audio>
+<audio id="audio" preload="none"></audio>
+<script type="module" src="main.js"></script>
+</body></html>
