@@ -3,7 +3,7 @@
   <head>
     {% include head.html %}
     {% include head/custom.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/galgame-v2.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}-profile">
+    <link rel="stylesheet" href="{{ '/assets/css/galgame-v2.css' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}-room-nav">
   </head>
   <body class="galgame-page">
     <a class="galgame-skip-link" href="#profile-content">Skip to profile</a>
@@ -28,10 +28,10 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <button class="portfolio-story-link" type="button" data-story-open>
-          <span class="portfolio-story-dot" aria-hidden="true"></span>
-          Sora Story
-        </button>
+        <a class="portfolio-room-link" href="{{ '/room/' | relative_url }}">
+          <span class="portfolio-room-dot" aria-hidden="true"></span>
+          Sora’s room
+        </a>
         <button class="portfolio-menu-button" type="button" data-menu-toggle aria-expanded="false">Menu</button>
       </header>
 
@@ -47,8 +47,7 @@
             </p>
             <div class="portfolio-hero-actions">
               <a class="portfolio-button portfolio-button-primary" href="#publications">View publications</a>
-              <button class="portfolio-button portfolio-button-secondary" type="button" data-assistant-open>Ask Sora</button>
-              <a class="portfolio-button portfolio-button-secondary" href="{{ '/room/' | relative_url }}">Explore Sora’s room <span aria-hidden="true">↗</span></a>
+              <a class="portfolio-button portfolio-button-secondary" href="{{ '/room/' | relative_url }}">Explore Sora’s room <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
@@ -73,122 +72,22 @@
         <span>Updated December 2026 · Your guide is Sora</span>
       </footer>
 
-      <aside class="sora-assistant" data-assistant aria-hidden="true" aria-label="Ask Sora">
-        <div class="sora-assistant-header">
-          <div>
-            <span class="sora-assistant-status"><i aria-hidden="true"></i> Online</span>
-            <strong>Sora Assistant</strong>
-            <small>一ノ瀬 空</small>
-          </div>
-          <button type="button" data-assistant-close aria-label="Close Sora assistant">×</button>
-        </div>
-        <div class="sora-assistant-answer" aria-live="polite">
-          <p lang="ja" data-assistant-japanese></p>
-          <p data-assistant-subtitle></p>
-        </div>
-        <div class="sora-assistant-questions" data-assistant-questions></div>
-        <button class="sora-assistant-story" type="button" data-story-open>Let Sora introduce the full profile <span aria-hidden="true">→</span></button>
-      </aside>
-
       <div class="sora-dock">
         <button class="sora-dock-character" type="button" data-sora-nyan aria-label="Play Sora's nyan">
-          <span class="sora-dock-bubble">Need a guide?</span>
-          <img data-assistant-sprite
+          <img data-dock-sprite
                alt=""
                width="1680"
                height="1020">
         </button>
-        <button class="sora-dock-label" type="button" data-assistant-toggle aria-expanded="false" aria-label="Open Sora assistant">Ask Sora</button>
+        <a class="sora-dock-label" href="{{ '/room/' | relative_url }}">Explore room <span aria-hidden="true">→</span></a>
       </div>
 
-      <section class="sora-story" data-story aria-hidden="true" aria-label="Sora Story mode">
-        <div class="sora-story-background" aria-hidden="true"></div>
-        <div class="sora-story-vignette" aria-hidden="true"></div>
-        <canvas class="galgame-snow galgame-snow-story" data-snow-story width="0" height="0" aria-hidden="true"></canvas>
-
-        <header class="sora-story-header">
-          <div class="sora-story-brand">
-            <span>SORA STORY</span>
-            <small>An interactive introduction to Morris Yu</small>
-          </div>
-          <nav class="sora-story-topics" aria-label="Story chapters">
-            {% for topic in site.data.galgame.topics %}
-            <button type="button" data-story-topic="{{ topic.id }}">{{ topic.number }} · {{ topic.label }}</button>
-            {% endfor %}
-          </nav>
-          <button class="sora-story-close" type="button" data-story-close aria-label="Exit Sora Story">Exit <span aria-hidden="true">×</span></button>
-        </header>
-
-        <div class="sora-story-chapter">
-          <span data-story-chapter-number>01</span>
-          <div><small>Current chapter</small><strong data-story-chapter-title>Welcome</strong></div>
-        </div>
-
-        <div class="sora-story-character" data-story-character data-motion="enter" aria-hidden="true">
-          <div class="sora-story-character-frame">
-            <div class="sora-story-sprite-set" data-story-sprite-set="0">
-              <img class="sora-story-layer sora-story-body"
-                   data-story-layer="body"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-face"
-                   data-story-layer="face"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-hair"
-                   data-story-layer="hair"
-                   alt="" width="1680" height="1020">
-            </div>
-            <div class="sora-story-sprite-set" data-story-sprite-set="1">
-              <img class="sora-story-layer sora-story-body"
-                   data-story-layer="body"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-face"
-                   data-story-layer="face"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-hair"
-                   data-story-layer="hair"
-                   alt="" width="1680" height="1020">
-            </div>
-            <div class="sora-story-blink-overlay" data-story-blink-overlay aria-hidden="true">
-              <img class="sora-story-layer sora-story-body"
-                   data-story-layer="body"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-face"
-                   data-story-layer="face"
-                   alt="" width="1680" height="1020">
-              <img class="sora-story-layer sora-story-hair"
-                   data-story-layer="hair"
-                   alt="" width="1680" height="1020">
-            </div>
-          </div>
-        </div>
-
-        <div class="sora-story-questions" data-story-questions aria-label="Questions for Sora"></div>
-
-        <section class="sora-story-dialogue" aria-live="polite" aria-atomic="true">
-          <div class="sora-story-speaker"><span>SORA</span><small>一ノ瀬 空</small></div>
-          <div class="sora-story-line">
-            <p lang="ja" data-story-japanese></p>
-            <p data-story-subtitle>Choose a question for Sora.</p>
-          </div>
-          <button class="sora-story-advance" type="button" data-story-advance aria-label="Continue dialogue"><span aria-hidden="true">→</span></button>
-        </section>
-
-        <div class="sora-story-controls" aria-label="Story controls">
-          <button type="button" data-story-back>Back</button>
-          <button type="button" data-story-auto aria-pressed="false">Auto</button>
-          <button type="button" data-story-skip>Skip</button>
-          <button type="button" data-story-mute aria-pressed="true">Voice pending</button>
-        </div>
-      </section>
-
-      <audio data-voice preload="metadata"></audio>
       <audio data-nyan-voice
              src="{{ '/assets/galgame/audio/sora-nyan.ogg' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}"
              preload="none"></audio>
     </div>
 
     <noscript><p class="galgame-noscript">JavaScript is disabled. The complete profile remains available above.</p></noscript>
-    <script id="galgame-data" type="application/json">{{ site.data.galgame | jsonify }}</script>
-    <script src="{{ '/assets/js/galgame.js' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}" defer></script>
+    <script src="{{ '/assets/js/galgame.js' | relative_url }}?v={{ site.data.galgame.character.assetVersion | url_encode }}-room-nav" defer></script>
   </body>
 </html>

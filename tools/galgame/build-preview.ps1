@@ -47,26 +47,11 @@ $head = @"
 "@
 $layout = $layout.Replace('{% include head.html %}', $head).Replace('{% include head/custom.html %}', $custom)
 
-$topicButtons = foreach ($topic in $data.topics) {
-    "            <button type=`"button`" data-story-topic=`"$($topic.id)`">$($topic.number) · $($topic.label)</button>"
-}
-$layout = [regex]::Replace(
-    $layout,
-    '(?s)\s*\{% for topic in site\.data\.galgame\.topics %\}.*?\{% endfor %\}',
-    "`r`n" + ($topicButtons -join "`r`n")
-)
-
 $content = [regex]::Replace($page, '(?s)\A---\s*.*?\s*---\s*', '')
 $layout = $layout.Replace('{{ content }}', $content.Trim())
 $layout = $layout.Replace("{{ site.time | date: '%Y' }}", (Get-Date).Year.ToString())
 $layout = [regex]::Replace($layout, "\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", '$1')
 $layout = [regex]::Replace($layout, '\?v=\{\{\s*site\.data\.galgame\.character\.assetVersion\s*\|\s*url_encode\s*\}\}', "?v=$($data.character.assetVersion)")
-$layout = [regex]::Replace(
-    $layout,
-    '\{\{\s*site\.data\.galgame\s*\|\s*jsonify\s*\}\}',
-    [System.Text.RegularExpressions.MatchEvaluator]{ param($match) ($data | ConvertTo-Json -Depth 20 -Compress) }
-)
-
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\css") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\js") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $OutputRoot "assets\galgame\backgrounds") | Out-Null
@@ -83,6 +68,7 @@ Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\character\library\*") -D
 if (Test-Path -LiteralPath (Join-Path $ProjectRoot "assets\galgame\audio")) {
     Copy-Item -Path (Join-Path $ProjectRoot "assets\galgame\audio\*") -Destination (Join-Path $OutputRoot "assets\galgame\audio") -Force
 }
+Copy-Item -LiteralPath (Join-Path $ProjectRoot "room") -Destination $OutputRoot -Recurse -Force
 [System.IO.File]::WriteAllText($outputPath, $layout, [System.Text.UTF8Encoding]::new($false))
 
 $editor = Get-Content -LiteralPath $editorSourcePath -Raw -Encoding UTF8
