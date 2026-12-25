@@ -134,7 +134,10 @@ function openItem(i,viaMenu=false){
   if(i===1){
    if(isSprout()){
     tag=en?'01　/　ZASSOU':'01　/　床边的杂草';
-    html=html.replace(/<p>.*?<\/p>/,en?'<p>Hi, I’m Morris. See that little tuft of grass on the bed? That’s me. Those two little feet are roots.</p>':'<p>你好，我是 Morris。床边那棵杂草就是我。仔细看，我还长了两条能走路的根。</p>')
+    html=en
+     ? '<p>Hi, I’m Morris. I’m in the Department of Computing at The Hong Kong Polytechnic University. I may not look it, but I’m actually a PhD student.</p><p>For all sorts of reasons, I made the jump from hotel management to computing. It’s still hard to look back on that time, but here I am.</p>'
+     : '<p>你好，我是Morris。我就读于香港理工大学计算机学系。别看我这样，我其实是一名博士生。</p><p>以前因为各种各样的原因从酒店管理跳到了现在的专业。那真是一段艰难的回忆，不过<span lang="en">here I am.</span></p>';
+    html+=link(site+'#about',en?'My homepage':'我的个人主页')
    }
    html+='<button class="item" data-avatar>'+(isSprout()?(en?'Switch to headphones':'换回耳机小人'):(en?'Switch to Zassou':'换成杂草'))+'<i>↻</i></button>'
   }
